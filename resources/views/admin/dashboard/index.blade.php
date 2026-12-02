@@ -54,7 +54,7 @@
             <div class="stat-label">Arsip Tarian</div>
         </div>
     </div>
-    <div class="stat-card" onclick="location.href='{{ route('admin.profil.index') }}'" style="cursor:pointer">
+    <div class="stat-card" onclick="location.href='{{ route('admin.profil.index') }}#pelatih'" style="cursor:pointer">
         <div class="stat-icon stat-icon--green">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
         </div>
@@ -82,7 +82,7 @@
         <div class="card-header"><span class="card-title">⚡ Quick Actions</span></div>
         <div class="card-body" style="padding:16px">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-                <a href="{{ route('admin.kehadiran.input') }}" class="quick-action-btn" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7);border-color:#86EFAC">
+                <a href="{{ route('admin.kehadiran.index') }}#manual" class="quick-action-btn" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7);border-color:#86EFAC">
                     <div class="qa-icon" style="background:#16A34A">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                     </div>
@@ -134,16 +134,16 @@
                 <div class="activity-content">
                     @if($activity->type === 'event')
                         <p class="activity-text"><strong>{{ $activity->name ?? $activity->nama }}</strong> ditambahkan</p>
-                        <p class="activity-meta">{{ $activity->tanggal->format('d M Y') }} · {{ $activity->lokasi ?? '-' }}</p>
+                        <p class="activity-meta">{{ $activity->tanggal?->format('d M Y') ?? '-' }} · {{ $activity->lokasi ?? '-' }}</p>
                     @elseif($activity->type === 'anggota')
                         <p class="activity-text"><strong>{{ $activity->name }}</strong> mendaftar sebagai anggota</p>
-                        <p class="activity-meta">{{ $activity->created_at->diffForHumans() }}</p>
+                        <p class="activity-meta">{{ $activity->created_at?->diffForHumans() ?? '-' }}</p>
                     @elseif($activity->type === 'attendance')
                         <p class="activity-text"><strong>{{ $activity->user->name ?? 'User' }}</strong> - {{ $activity->status === 'hadir' ? 'Hadir' : 'Tidak Hadir' }}</p>
-                        <p class="activity-meta">{{ $activity->tanggal->format('d M Y') }} · {{ $activity->jadwal->hari ?? '-' }}</p>
+                        <p class="activity-meta">{{ $activity->tanggal?->format('d M Y') ?? '-' }} · {{ $activity->jadwal->hari ?? '-' }}</p>
                     @endif
                 </div>
-                <div class="activity-time">{{ $activity->created_at->diffForHumans() }}</div>
+                <div class="activity-time">{{ $activity->created_at?->diffForHumans() ?? '' }}</div>
             </div>
             @empty
             <div style="text-align:center;padding:40px;color:var(--muted)">

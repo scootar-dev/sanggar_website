@@ -10,7 +10,7 @@
 <div class="m-page-header dashboard-welcome" style="display:flex;align-items:center;gap:20px;margin-bottom:30px">
     @if($user->foto)
         <img
-            src="{{ asset('storage/'.$user->foto) }}"
+            src="{{ preg_match('~^https?://~i', $user->foto) ? $user->foto : asset('storage/'.$user->foto) }}"
             style="width:80px;height:80px;border-radius:20px;object-fit:cover;box-shadow:var(--shadow-md);border:3px solid #fff"        >
     @else
         <div style="width:80px;height:80px;background:var(--primary);color:#fff;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;box-shadow:var(--shadow-md);border:3px solid #fff;font-family:'Playfair Display',serif">
@@ -537,19 +537,19 @@
     {{-- ========================================================
          UJIAN SAYA
     ========================================================= --}}
-    @if($ujianSaya->count() > 0)
+    @if($user->tipe_anggota === 'anggota_tetap')
         <div style="background:#fff;border-radius:16px;border:1px solid #E8E0D8;overflow:hidden;margin-bottom:16px">
             <div style="padding:14px 18px;border-bottom:1px solid #F0EBE5;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff">
                 <div style="font-size:.65rem;font-weight:700;letter-spacing:1px;opacity:.8;text-transform:uppercase;margin-bottom:2px">
                     UJIAN MIDHANG SORE
                 </div>
                 <h3 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin:0">
-                    Status Pendaftaran Ujian
+                    Pendaftaran & Status Ujian
                 </h3>
             </div>
 
-            <div style="padding:10px 14px;display:flex;flex-direction:column;gap:8px">
-                @foreach($ujianSaya as $uj)
+            <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+                @forelse($ujianSaya as $uj)
                     <div style="padding:12px;background:#FAFAF8;border:1px solid #F0EBE5;border-radius:10px">
                         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
                             <div>
@@ -619,7 +619,15 @@
                             </div>
                         @endif
                     </div>
-                @endforeach
+                @empty
+                    <p style="font-size:.8rem;color:#7A7A7A;margin:4px 0;">
+                        Belum ada pendaftaran ujian. Ikuti Ujian Midhang Sore untuk mendapatkan sertifikat kelulusan.
+                    </p>
+                @endforelse
+
+                <a href="{{ route('ujian.index') }}" style="display:block;text-align:center;padding:9px 14px;background:#EEF2FF;color:#4f46e5;font-size:.8rem;font-weight:700;border-radius:10px;text-decoration:none;margin-top:4px;">
+                    Buka Menu Ujian Midhang Sore →
+                </a>
             </div>
         </div>
     @endif

@@ -111,7 +111,7 @@ class AnggotaController extends Controller
             'tipe_anggota'         => 'required|in:anggota_tetap,pengunjung,private',
             'tgl_kadaluarsa'       => 'nullable|date',
             'catatan_keanggotaan'  => 'nullable|string|max:500',
-            'foto'                 => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'foto'                 => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $data = [
@@ -129,7 +129,15 @@ class AnggotaController extends Controller
         ];
 
         if ($request->hasFile('foto')) {
-            $data['foto'] = $request->file('foto')->store('profil_anggota', 'public');
+            $file = $request->file('foto');
+            if (!$file->isValid()) {
+                return back()->withInput()->with('error', 'Gagal mengunggah foto anggota.');
+            }
+            $storedPath = $file->store('profil_anggota', 'public');
+            if (!$storedPath) {
+                return back()->withInput()->with('error', 'Gagal menyimpan foto anggota ke penyimpanan.');
+            }
+            $data['foto'] = $storedPath;
         }
 
         User::create($data);
@@ -159,7 +167,7 @@ class AnggotaController extends Controller
             'tgl_kadaluarsa'      => 'nullable|date',
             'catatan_keanggotaan' => 'nullable|string|max:500',
             'password'            => 'nullable|min:8|confirmed',
-            'foto'                => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'foto'                => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $data = $request->only('name','email','alamat','no_hp','status','tipe_anggota','tgl_kadaluarsa','catatan_keanggotaan');
@@ -170,10 +178,18 @@ class AnggotaController extends Controller
         }
 
         if ($request->hasFile('foto')) {
-            if ($anggota->foto && Storage::disk('public')->exists($anggota->foto)) {
+            $file = $request->file('foto');
+            if (!$file->isValid()) {
+                return back()->withInput()->with('error', 'Gagal mengunggah foto anggota.');
+            }
+            $storedPath = $file->store('profil_anggota', 'public');
+            if (!$storedPath) {
+                return back()->withInput()->with('error', 'Gagal menyimpan foto anggota ke penyimpanan.');
+            }
+            if ($anggota->foto && !preg_match('~^https?://~i', $anggota->foto) && Storage::disk('public')->exists($anggota->foto)) {
                 Storage::disk('public')->delete($anggota->foto);
             }
-            $data['foto'] = $request->file('foto')->store('profil_anggota', 'public');
+            $data['foto'] = $storedPath;
         }
 
         $anggota->update($data);

@@ -65,7 +65,7 @@
                     <div class="nav-user-dropdown" style="position:relative; margin-left: 10px;">
                         <button class="nav-user-btn" style="background:none; border:none; display:flex; align-items:center; gap:12px; cursor:pointer; padding:6px 12px; border-radius:50px; transition:all .2s;">
                             @if(Auth::user()->foto)
-                                <img src="{{ asset('storage/'.Auth::user()->foto) }}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--primary-pale)">
+                                <img src="{{ preg_match('~^https?://~i', Auth::user()->foto) ? Auth::user()->foto : asset('storage/'.Auth::user()->foto) }}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--primary-pale)">
                             @else
                                 <div style="width:34px;height:34px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem">
                                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}

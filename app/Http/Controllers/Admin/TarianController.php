@@ -80,7 +80,7 @@ class TarianController extends Controller
             'video_url'       => 'nullable|url|max:500',
             'unggulan'        => 'nullable|boolean',
             'aktif'           => 'nullable|boolean',
-            'foto'            => 'nullable|image|max:3072',
+            'foto'            => 'nullable|image|max:5120',
         ]);
         $validated['unggulan'] = $request->boolean('unggulan');
         $validated['aktif']    = $request->boolean('aktif');

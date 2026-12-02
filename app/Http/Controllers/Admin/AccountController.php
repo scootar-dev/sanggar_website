@@ -32,7 +32,7 @@ class AccountController extends Controller
             'email'  => ['required', 'email', 'max:255', 'unique:users,email,' . $user->id],
             'no_hp'  => ['nullable', 'string', 'max:25'],
             'alamat' => ['nullable', 'string', 'max:500'],
-            'foto'   => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'foto'   => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
             'name.required'  => 'Nama admin wajib diisi.',
             'email.required' => 'Email admin wajib diisi.',
@@ -40,7 +40,7 @@ class AccountController extends Controller
             'email.unique'   => 'Email ini sudah digunakan oleh akun lain.',
             'foto.image'     => 'File foto harus berupa gambar.',
             'foto.mimes'     => 'Foto harus berformat JPG, JPEG, PNG, atau WEBP.',
-            'foto.max'       => 'Ukuran foto maksimal 2 MB.',
+            'foto.max'       => 'Ukuran foto maksimal 5 MB.',
         ]);
 
         $data = [
@@ -51,12 +51,18 @@ class AccountController extends Controller
         ];
 
         if ($request->hasFile('foto')) {
-            // Hapus foto lama jika ada
+            $file = $request->file('foto');
+            if (!$file->isValid()) {
+                return back()->withInput()->with('error', 'Gagal mengunggah foto profil admin.');
+            }
+            $storedPath = $file->store('profil_admin', 'public');
+            if (!$storedPath) {
+                return back()->withInput()->with('error', 'Gagal menyimpan foto profil admin.');
+            }
             if ($user->foto && Storage::disk('public')->exists($user->foto)) {
                 Storage::disk('public')->delete($user->foto);
             }
-            // Simpan foto baru
-            $data['foto'] = $request->file('foto')->store('profil_admin', 'public');
+            $data['foto'] = $storedPath;
         }
 
         User::where('id', $user->id)->update($data);

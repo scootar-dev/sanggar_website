@@ -258,50 +258,65 @@
                         ✅ {{ session('success') }}
                     </div>
                 @endif
+                @if(session('error'))
+                    <div style="background:#fef2f2;color:#dc2626;padding:15px;border-radius:10px;font-size:0.9rem;font-weight:700;margin-bottom:20px;border:1px solid #fecaca;">
+                        ✕ {{ session('error') }}
+                    </div>
+                @endif
+                @if($errors->any())
+                    <div style="background:#fef2f2;color:#dc2626;padding:15px;border-radius:10px;font-size:0.875rem;margin-bottom:20px;border:1px solid #fecaca;">
+                        <strong style="display:block;margin-bottom:6px;">✕ Pengajuan gagal dikirim. Periksa kembali isian Anda:</strong>
+                        <ul style="padding-left:18px;margin:0;">
+                            @foreach($errors->all() as $err)
+                                <li>{{ $err }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
 
                 <form action="{{ route('event.ajukan') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div style="margin-bottom: 15px;">
                         <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px;">1. Nama Anda / Komunitas / Kelompok *</label>
-                        <input type="text" name="nama_pengaju" required placeholder="Contoh: Teater Cendrawasih" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                        <input type="text" name="nama_pengaju" required value="{{ old('nama_pengaju') }}" placeholder="Contoh: Teater Cendrawasih" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
                     </div>
 
                     <div style="margin-bottom: 15px;">
-                        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px;">2. Foto Diri / Perwakilan *</label>
-                        <input type="file" name="foto_pengaju" accept="image/*" required style="width: 100%; padding: 10px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px;">2. Foto Diri / Perwakilan * <span style="font-weight:400;color:#64748b;">(JPG/PNG/WEBP, Maks. 5 MB)</span></label>
+                        <input type="file" name="foto_pengaju" accept="image/png,image/jpeg,image/jpg,image/webp" required style="width: 100%; padding: 10px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc;">
                     </div>
                     
                     <div style="margin-bottom: 15px;">
                         <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px;">3. Logo Komunitas (Link Portofolio) *</label>
-                        <input type="url" name="portofolio_link" required placeholder="https://drive.google.com/... atau https://instagram.com/..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                        <input type="url" name="portofolio_link" required value="{{ old('portofolio_link') }}" placeholder="https://drive.google.com/... atau https://instagram.com/..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
                     </div>
 
                     <div style="margin-bottom: 15px;">
                         <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px;">4. Nomor WhatsApp *</label>
-                        <input type="text" name="no_hp_pengaju" required placeholder="Contoh: 08123456789" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                        <input type="text" name="no_hp_pengaju" required value="{{ old('no_hp_pengaju') }}" placeholder="Contoh: 08123456789" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
                     </div>
 
                     <div style="margin-bottom: 15px;">
                         <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px;">5. Judul Karya / Workshop *</label>
-                        <input type="text" name="nama" required placeholder="Contoh: Eksplorasi Gerak Tari Topeng" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                        <input type="text" name="nama" required value="{{ old('nama') }}" placeholder="Contoh: Eksplorasi Gerak Tari Topeng" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
                     </div>
 
                     <div style="margin-bottom: 15px;">
                         <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px;">6. Sinopsis (Link GDrive / Dokumen) *</label>
-                        <input type="url" name="sinopsis_link" required placeholder="https://docs.google.com/..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                        <input type="url" name="sinopsis_link" required value="{{ old('sinopsis_link') }}" placeholder="https://docs.google.com/..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
                     </div>
 
                     <div style="margin-bottom: 20px;">
                         <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px;">7. Catatan Tambahan</label>
-                        <textarea name="catatan_pengaju" rows="2" placeholder="Ceritakan kebutuhan panggung / peralatan..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; resize: vertical;"></textarea>
+                        <textarea name="catatan_pengaju" rows="2" placeholder="Ceritakan kebutuhan panggung / peralatan..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; resize: vertical;">{{ old('catatan_pengaju') }}</textarea>
                     </div>
 
                     <div style="margin-bottom: 20px;">
                         <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px;">8. Bulan Pelaksanaan *</label>
                         <select name="bulan_pelaksanaan" required style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; background-color: #fff; color: #334155; font-size: 0.9rem;">
-                            <option value="" disabled selected>-- Pilih Bulan Pelaksanaan --</option>
-                            <option value="Juli">Juli</option>
-                            <option value="Desember">Desember</option>
+                            <option value="" disabled {{ old('bulan_pelaksanaan') ? '' : 'selected' }}>-- Pilih Bulan Pelaksanaan --</option>
+                            <option value="Juli" {{ old('bulan_pelaksanaan') === 'Juli' ? 'selected' : '' }}>Juli</option>
+                            <option value="Desember" {{ old('bulan_pelaksanaan') === 'Desember' ? 'selected' : '' }}>Desember</option>
                         </select>
                     </div>
 

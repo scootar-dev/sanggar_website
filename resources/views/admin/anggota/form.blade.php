@@ -33,7 +33,7 @@
                 </div>
                 <div style="flex:1">
                     <input type="file" name="foto" class="form-control" accept="image/*" onchange="previewImage(this)">
-                    <p style="font-size:.75rem;color:var(--muted);margin-top:4px">Rekomendasi: Persegi 1:1, Max 2MB</p>
+                    <p style="font-size:.75rem;color:var(--muted);margin-top:4px">Rekomendasi: Persegi 1:1, Max 5MB</p>
                 </div>
             </div>
         </div>

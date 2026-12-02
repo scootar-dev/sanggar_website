@@ -69,7 +69,7 @@ class TopengController extends Controller
             'filosofi'  => 'nullable|string',
             'deskripsi' => 'nullable|string',
             'aktif'     => 'nullable|boolean',
-            'foto'      => 'nullable|image|max:3072',
+            'foto'      => 'nullable|image|max:5120',
         ]);
     }
 }

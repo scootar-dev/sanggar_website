@@ -264,7 +264,7 @@
             {{-- User card --}}
             <div class="m-user-card">
                 @if(Auth::user()->foto)
-                    <img src="{{ asset('storage/'.Auth::user()->foto) }}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.2)">
+                    <img src="{{ preg_match('~^https?://~i', Auth::user()->foto) ? Auth::user()->foto : asset('storage/'.Auth::user()->foto) }}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.2)">
                 @else
                     <div class="m-user-avatar">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</div>
                 @endif
@@ -300,6 +300,21 @@
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                             Riwayat Kehadiran
                     </a>
+                    @if(Auth::user()->tipe_anggota === 'anggota_tetap')
+                    <a href="{{ route('ujian.index') }}" class="m-nav-item {{ request()->routeIs('ujian.*') ? 'active' : '' }}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                            Ujian Midhang Sore
+                        @php
+                            $ujianTerbukaCount = \App\Models\Event::where('kategori', 'midhang_sore')
+                                ->where('status', 'akan_datang')
+                                ->whereDate('tanggal', '>=', now()->toDateString())
+                                ->count();
+                        @endphp
+                        @if($ujianTerbukaCount > 0)
+                            <span class="m-nav-badge" style="background:#4f46e5;">{{ $ujianTerbukaCount }}</span>
+                        @endif
+                    </a>
+                    @endif
                 </div>
                 <div class="m-nav-group">
                     <div class="m-nav-label">Jelajahi</div>

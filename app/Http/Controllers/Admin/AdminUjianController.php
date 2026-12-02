@@ -14,6 +14,29 @@ use Illuminate\Support\Facades\Log;
 
 class AdminUjianController extends Controller
 {
+    public function listEvents()
+    {
+        Event::autoUpdateStatus();
+
+        $events = Event::where('kategori', 'midhang_sore')
+            ->where('status', '!=', 'pending_approval')
+            ->orderByDesc('tanggal')
+            ->get();
+
+        $counts = UjianPendaftaran::selectRaw("
+                event_id,
+                SUM(CASE WHEN status = 'menunggu' THEN 1 ELSE 0 END) as menunggu,
+                SUM(CASE WHEN status = 'diterima' THEN 1 ELSE 0 END) as diterima,
+                SUM(CASE WHEN status = 'ditolak' THEN 1 ELSE 0 END) as ditolak,
+                COUNT(*) as total
+            ")
+            ->groupBy('event_id')
+            ->get()
+            ->keyBy('event_id');
+
+        return view('admin.ujian.events', compact('events', 'counts'));
+    }
+
     public function index($eventId)
     {
         $event = Event::where('kategori', 'midhang_sore')->findOrFail($eventId);

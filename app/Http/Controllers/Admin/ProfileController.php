@@ -61,8 +61,8 @@ class ProfileController extends Controller
             'jumlah_anggota'     => 'nullable|integer',
             'jumlah_penghargaan' => 'nullable|integer',
             'jumlah_event'       => 'nullable|integer',
-            'foto_profil'        => 'nullable|image|max:2048',
-            'foto_sejarah'       => 'nullable|image|max:2048',
+            'foto_profil'        => 'nullable|image|max:5120',
+            'foto_sejarah'       => 'nullable|image|max:5120',
         ]);
 
         $profil = SanggarProfile::getInstance();

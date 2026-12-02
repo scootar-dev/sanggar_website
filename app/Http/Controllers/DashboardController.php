@@ -166,7 +166,6 @@ class DashboardController extends Controller
         }
 
         /* ----- RIWAYAT TARIAN ----- */
-        $riwayatTarian = PendaftaranTari::with(['tarian','jadwal'])->where('user_id', $user->id)->orderByDesc('tanggal_daftar')->get();
         $riwayatTarian = PendaftaranTari::with(['tarian','jadwal'])
             ->where('user_id', $user->id)
             ->orderByDesc('tanggal_daftar')
@@ -179,19 +178,21 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
         $validated = $request->validate([
-            'name' => ['required','string','max:255'],
-            'email' => ['required','email','max:255','unique:users,email,' . $user->id],
-            'no_hp' => ['nullable','string','max:20'],
+            'name'   => ['required','string','max:255'],
+            'email'  => ['required','email','max:255','unique:users,email,' . $user->id],
+            'no_hp'  => ['nullable','string','max:30'],
             'alamat' => ['nullable','string','max:500'],
-            'foto' => ['nullable','image','mimes:jpg,jpeg,png,webp','max:2048']],
-            [
-            'name.required' => 'Nama lengkap wajib diisi.',
+            'foto'   => ['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
+        ], [
+            'name.required'  => 'Nama lengkap wajib diisi.',
             'email.required' => 'Alamat email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'email.unique' => 'Email tersebut sudah digunakan.',
-            'foto.image' => 'File harus berupa gambar.',
-            'foto.mimes' => 'Foto harus berformat JPG, JPEG, PNG, atau WEBP.',
-            'foto.max' => 'Ukuran foto maksimal 2 MB.',
+            'email.email'    => 'Format email tidak valid.',
+            'email.unique'   => 'Email tersebut sudah digunakan.',
+            'no_hp.max'      => 'Nomor HP maksimal 30 karakter.',
+            'alamat.max'     => 'Alamat maksimal 500 karakter.',
+            'foto.image'     => 'File harus berupa gambar.',
+            'foto.mimes'     => 'Foto harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'foto.max'       => 'Ukuran foto maksimal 5 MB.',
         ]);
 
         /* ------ DATA PROFIL ------ */
@@ -199,17 +200,23 @@ class DashboardController extends Controller
             'name'   => $validated['name'],
             'email'  => $validated['email'],
             'no_hp'  => $validated['no_hp'] ?? null,
-            'alamat' => $validated['alamat'] ?? null,
+            'alamat' => isset($validated['alamat']) ? trim($validated['alamat']) : null,
         ];
 
         /* ------ UPLOAD FOTO ------ */
         if ($request->hasFile('foto')) {
-            // Hapus foto lama
-            if ($user->foto && Storage::disk('public')->exists($user->foto)) {Storage::disk('public')->delete($user->foto);}
-            // Simpan foto baru
-            $data['foto'] = $request
-                ->file('foto')
-                ->store('profil_anggota', 'public');
+            $file = $request->file('foto');
+            if (!$file->isValid()) {
+                return back()->withInput()->with('error', 'Gagal mengunggah foto profil. Pastikan ukuran file maksimal 5 MB.');
+            }
+            $storedPath = $file->store('profil_anggota', 'public');
+            if (!$storedPath) {
+                return back()->withInput()->with('error', 'Gagal menyimpan foto profil ke penyimpanan server.');
+            }
+            if ($user->foto && !preg_match('~^https?://~i', $user->foto) && Storage::disk('public')->exists($user->foto)) {
+                Storage::disk('public')->delete($user->foto);
+            }
+            $data['foto'] = $storedPath;
         }
 
         /* ------ UPDATE DATABASE ------ */

@@ -100,7 +100,7 @@ class EventController extends Controller
             'is_berbayar'     => 'nullable|boolean',
             'harga_tiket'     => 'nullable|integer|min:0',
             'status'          => 'required|in:akan_datang,selesai',
-            'foto'            => 'nullable|image|max:3072',
+            'foto'            => 'nullable|image|max:5120',
         ]);
     }
 

@@ -8,8 +8,8 @@
         <p style="color:var(--muted);font-size:.875rem">Kelola konfirmasi pendaftaran peserta ujian Midhang Sore.</p>
     </div>
     <div style="display:flex;gap:12px">
-        <a href="{{ route('admin.event.index') }}" class="btn btn-secondary">
-            ← Kembali ke Event
+        <a href="{{ route('admin.ujian.list') }}" class="btn btn-secondary">
+            ← Daftar Ujian
         </a>
         @if($stats['diterima'] > 0)
         <a href="{{ route('admin.ujian.form-nilai', $event->id) }}" class="btn btn-primary" style="background:#4f46e5;color:#fff;border:none;">
@@ -115,13 +115,13 @@
                     @forelse($list as $p)
                     <tr>
                         <td>
-                            <div style="font-weight:600">{{ $p->user->name }}</div>
-                            <div style="font-size:0.75rem;color:var(--muted)">{{ $p->user->email }}</div>
+                            <div style="font-weight:600">{{ $p->user?->name ?? 'User Dihapus' }}</div>
+                            <div style="font-size:0.75rem;color:var(--muted)">{{ $p->user?->email ?? '-' }}</div>
                         </td>
                         <td>
-                            <span class="chip chip--purple">{{ $p->tarian->nama }}</span>
+                            <span class="chip chip--purple">{{ $p->tarian?->nama ?? 'Tarian Dihapus' }}</span>
                         </td>
-                        <td><code>{{ $p->user->nomor_induk }}</code></td>
+                        <td><code>{{ $p->user?->nomor_induk ?? '-' }}</code></td>
                         <td>
                             <div style="font-weight:700;color:{{ $p->persen_kehadiran >= 80 ? '#2E7D32' : '#E65100' }}">
                                 {{ $p->persen_kehadiran }}%
@@ -139,9 +139,9 @@
                                     <input type="hidden" name="status" value="diterima">
                                     <button type="submit" class="btn-sm-action btn-accept" onclick="return confirm('Terima pendaftaran ujian anggota ini?')">Terima</button>
                                 </form>
-                                <button type="button" class="btn-sm-action btn-reject" onclick="openRejectModal({{ $p->id }}, '{{ $p->user->name }}')">Tolak</button>
+                                <button type="button" class="btn-sm-action btn-reject" onclick="openRejectModal({{ $p->id }}, '{{ addslashes($p->user?->name ?? 'Peserta') }}')">Tolak</button>
                                 @elseif($tab === 'diterima')
-                                <button type="button" class="btn-sm-action btn-reject" onclick="openRejectModal({{ $p->id }}, '{{ $p->user->name }}')">Batalkan / Tolak</button>
+                                <button type="button" class="btn-sm-action btn-reject" onclick="openRejectModal({{ $p->id }}, '{{ addslashes($p->user?->name ?? 'Peserta') }}')">Batalkan / Tolak</button>
                                 @elseif($tab === 'ditolak')
                                 <form action="{{ route('admin.ujian.update-status', $p->id) }}" method="POST" style="display:inline">
                                     @csrf @method('PATCH')

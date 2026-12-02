@@ -31,7 +31,9 @@ use App\Http\Controllers\Admin\{
 Route::get('/',               [HomeController::class,           'index'])->name('home');
 Route::get('/profile',        [ProfileController::class,        'index'])->name('profile');
 Route::get('/event',          [EventController::class,          'index'])->name('event');
+Route::get('/event/ajukan',   fn () => redirect()->to(route('event') . '#midhang_sore'));
 Route::post('/event/ajukan',  [EventController::class,          'ajukan'])->name('event.ajukan');
+Route::get('/event/daftar',   fn () => redirect()->route('event'));
 Route::post('/event/daftar',  [EventController::class,          'daftar'])->name('event.daftar');
 Route::get('/event/tiket/{order_id}', [EventController::class,  'tiketPdf'])->name('event.tiket');
 Route::get('/digital-archive',[DigitalArchiveController::class, 'index'])->name('digital-archive');
@@ -91,6 +93,7 @@ Route::middleware('auth')->group(function () {
         ->name('member.password.check');
 
     // Ujian Midhang Sore
+    Route::get('/ujian',                      [\App\Http\Controllers\UjianController::class, 'index'])->name('ujian.index');
     Route::post('/ujian/daftar',              [\App\Http\Controllers\UjianController::class, 'daftar'])->name('ujian.daftar');
     Route::get('/ujian/sertifikat/{id}',      [\App\Http\Controllers\UjianController::class, 'downloadSertifikat'])->name('ujian.sertifikat');
 });
@@ -173,6 +176,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/kehadiran/booking', [\App\Http\Controllers\Admin\BookingAttendanceController::class, 'index'])->name('kehadiran.booking');
     Route::post('/kehadiran/booking', [\App\Http\Controllers\Admin\BookingAttendanceController::class, 'store'])->name('kehadiran.booking.store');
     Route::get('/kehadiran',                    [AdminKehadiran::class, 'index'])->name('kehadiran.index');
+    Route::get('/kehadiran/input',              fn () => redirect()->to(route('admin.kehadiran.index') . '#manual'));
     Route::post('/kehadiran/input',             [AdminKehadiran::class, 'inputKehadiran'])->name('kehadiran.input');
     Route::post('/kehadiran/simpan',            [AdminKehadiran::class, 'simpanKehadiran'])->name('kehadiran.simpan');
     // Laporan Kehadiran
@@ -208,6 +212,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Admin Ujian
     Route::prefix('ujian')->name('ujian.')->group(function () {
+        Route::get('/',                           [\App\Http\Controllers\Admin\AdminUjianController::class, 'listEvents'])->name('list');
         Route::get('/{eventId}',                  [\App\Http\Controllers\Admin\AdminUjianController::class, 'index'])->name('index');
         Route::patch('/{id}/status',              [\App\Http\Controllers\Admin\AdminUjianController::class, 'updateStatus'])->name('update-status');
         Route::get('/{eventId}/nilai',            [\App\Http\Controllers\Admin\AdminUjianController::class, 'formNilai'])->name('form-nilai');

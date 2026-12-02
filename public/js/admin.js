@@ -19,9 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (flash) setTimeout(() => flash.style.opacity='0', 4000);
 
     // ── Tabs ────────────────────────────────────────
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    document.querySelectorAll('[data-tabs] .tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            const group = btn.closest('[data-tabs]') || document.body;
+            const group = btn.closest('[data-tabs]');
+            if (!group) return;
             group.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             group.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
             btn.classList.add('active');
@@ -37,14 +38,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Kembalikan tab aktif yang tersimpan saat memuat halaman
     const savedTabId = sessionStorage.getItem('active_tab_' + window.location.pathname);
     if (savedTabId) {
-        const savedBtn = document.querySelector(`.tab-btn[data-tab="${savedTabId}"]`);
+        const savedBtn = document.querySelector(`[data-tabs] .tab-btn[data-tab="${savedTabId}"]`);
         if (savedBtn) {
-            const group = savedBtn.closest('[data-tabs]') || document.body;
-            group.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            group.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-            savedBtn.classList.add('active');
-            const panel = document.getElementById(savedTabId);
-            if (panel) panel.classList.add('active');
+            const group = savedBtn.closest('[data-tabs]');
+            if (group) {
+                group.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                group.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                savedBtn.classList.add('active');
+                const panel = document.getElementById(savedTabId);
+                if (panel) panel.classList.add('active');
+            }
         }
     }
 

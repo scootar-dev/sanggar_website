@@ -24,6 +24,19 @@
     @if(session('success'))
         <div style="margin-bottom:20px;padding:14px 18px;border-radius:12px;background:#E8F5E9;border:1px solid #A5D6A7;color:#2E7D32;font-size:.85rem;font-weight:600;">✓ {{ session('success') }}</div>
     @endif
+    @if(session('error'))
+        <div style="margin-bottom:20px;padding:14px 18px;border-radius:12px;background:#FEF2F2;border:1px solid #FECACA;color:#DC2626;font-size:.85rem;font-weight:600;">✕ {{ session('error') }}</div>
+    @endif
+    @if($errors->any())
+        <div style="margin-bottom:20px;padding:14px 18px;border-radius:12px;background:#FEF2F2;border:1px solid #FECACA;color:#DC2626;font-size:.85rem;font-weight:600;">
+            <div style="font-weight:800;margin-bottom:6px;">✕ Perubahan belum tersimpan. Periksa kembali isian Anda:</div>
+            <ul style="padding-left:18px;margin:0;font-weight:500;">
+                @foreach($errors->all() as $err)
+                    <li>{{ $err }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     {{-- PROFIL --}}
     <div style="background:#fff;border-radius:20px;border:1px solid var(--border);overflow:hidden;width:100%;">
@@ -33,7 +46,7 @@
                 <div style="position:relative;">
                     <div style="width:140px;height:140px;background:var(--primary-pale);border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.1);position:relative;">
                         @if($user->foto)
-                            <img src="{{ asset('storage/'.$user->foto) }}" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;" id="fotoPreview">
+                            <img src="{{ preg_match('~^https?://~i', $user->foto) ? $user->foto : asset('storage/'.$user->foto) }}" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;" id="fotoPreview">
                             <img src="" alt="Preview" style="width:100%;height:100%;object-fit:cover;display:none;position:absolute;top:0;left:0;" id="fotoPreviewNew">
                         @else
                             <div id="fotoPlaceholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;font-size:3rem;font-weight:800;font-family:var(--font-display);">
@@ -59,7 +72,7 @@
                         Foto Profil
                     </h4>
                     <p style="font-size:.8rem; color:var(--muted); margin-top:4px;">
-                        Klik ikon pensil untuk mengubah foto
+                        Klik ikon pensil untuk mengubah foto (JPG, PNG, WEBP — Maks. 5 MB)
                     </p>
                     @error('foto')
                         <span style="color:#DC2626; font-size:.75rem; display:block; margin-top:8px;">
@@ -127,9 +140,7 @@
                         Alamat Lengkap
                     </label>
                     <textarea name="alamat" rows="2" placeholder="Masukkan alamat lengkap..." 
-                        style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:.9rem; outline:none; background:#FAF8F6; resize:vertical;">
-                        {{ old('alamat', $user->alamat) }}
-                    </textarea>
+                        style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:12px; font-size:.9rem; outline:none; background:#FAF8F6; resize:vertical;">{{ old('alamat', $user->alamat) }}</textarea>
                     @error('alamat')
                         <span style="color:#DC2626; font-size:.75rem; margin-top:4px; display:block;">
                             {{ $message }}
@@ -648,29 +659,30 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
-    /* ----- PREVIEW FOTO ----- */
-    window.previewImage = function (input) {
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const previewExisting = document.getElementById('fotoPreview');
-                const previewNew = document.getElementById('fotoPreviewNew');
-                const placeholder = document.getElementById('fotoPlaceholder');
-                if (previewExisting) {
-                    previewExisting.src = e.target.result;
-                }
-                if (previewNew) {
-                    previewNew.src = e.target.result;
-                    previewNew.style.display = 'block';
-                }
-                if (placeholder) {
-                    placeholder.style.display ='none';
-                }
-            };
-            reader.readAsDataURL(input.files[0]);
-        }
-    };
     disableNewPassword();
 });
+
+/* ----- PREVIEW FOTO ----- */
+window.previewImage = function (input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const previewExisting = document.getElementById('fotoPreview');
+            const previewNew = document.getElementById('fotoPreviewNew');
+            const placeholder = document.getElementById('fotoPlaceholder');
+            if (previewExisting) {
+                previewExisting.src = e.target.result;
+            }
+            if (previewNew) {
+                previewNew.src = e.target.result;
+                previewNew.style.display = 'block';
+            }
+            if (placeholder) {
+                placeholder.style.display = 'none';
+            }
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+};
 </script>
 @endsection

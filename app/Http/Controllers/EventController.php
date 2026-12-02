@@ -14,19 +14,47 @@ class EventController extends Controller {
     }
 
     public function ajukan(\Illuminate\Http\Request $request) {
+        // Normalisasi URL jika pengaju lupa menambahkan https://
+        foreach (['portofolio_link', 'sinopsis_link'] as $linkField) {
+            $val = trim((string) $request->input($linkField, ''));
+            if ($val !== '' && !preg_match('~^https?://~i', $val)) {
+                $request->merge([$linkField => 'https://' . $val]);
+            }
+        }
+
         $validated = $request->validate([
             'nama_pengaju'      => 'required|string|max:255',
-            'foto_pengaju'      => 'required|image|max:3072',
-            'no_hp_pengaju'     => 'required|string|max:20',
+            'foto_pengaju'      => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'no_hp_pengaju'     => 'required|string|max:30',
             'nama'              => 'required|string|max:255',
-            'portofolio_link'   => 'nullable|url',
-            'sinopsis_link'     => 'nullable|url',
-            'catatan_pengaju'   => 'nullable|string',
+            'portofolio_link'   => 'nullable|url|max:2000',
+            'sinopsis_link'     => 'nullable|url|max:2000',
+            'catatan_pengaju'   => 'nullable|string|max:2000',
             'bulan_pelaksanaan' => 'required|string|in:Juli,Desember',
+        ], [
+            'nama_pengaju.required'      => 'Nama pengaju / komunitas wajib diisi.',
+            'foto_pengaju.required'      => 'Foto diri / perwakilan wajib diunggah.',
+            'foto_pengaju.image'         => 'Foto perwakilan harus berupa file gambar.',
+            'foto_pengaju.mimes'         => 'Foto harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'foto_pengaju.max'           => 'Ukuran foto maksimal 5 MB.',
+            'no_hp_pengaju.required'     => 'Nomor WhatsApp wajib diisi.',
+            'nama.required'              => 'Judul karya / workshop wajib diisi.',
+            'portofolio_link.url'        => 'Link portofolio / logo komunitas harus berupa URL yang valid (misal: https://...).',
+            'sinopsis_link.url'          => 'Link sinopsis harus berupa URL yang valid (misal: https://...).',
+            'bulan_pelaksanaan.required' => 'Bulan pelaksanaan wajib dipilih.',
+            'bulan_pelaksanaan.in'       => 'Bulan pelaksanaan harus Juli atau Desember.',
         ]);
 
         if ($request->hasFile('foto_pengaju')) {
-            $validated['foto_pengaju'] = $request->file('foto_pengaju')->store('pengaju', 'public');
+            $file = $request->file('foto_pengaju');
+            if (!$file->isValid()) {
+                return back()->withInput()->with('error', 'Gagal mengunggah foto perwakilan. Pastikan ukuran file maksimal 5 MB.');
+            }
+            $storedPath = $file->store('pengaju', 'public');
+            if (!$storedPath) {
+                return back()->withInput()->with('error', 'Gagal menyimpan foto perwakilan ke server.');
+            }
+            $validated['foto_pengaju'] = $storedPath;
         }
 
         $bulan = $request->input('bulan_pelaksanaan');
@@ -35,11 +63,12 @@ class EventController extends Controller {
 
         unset($validated['bulan_pelaksanaan']);
 
-        $validated['tanggal'] = now()->addMonth(); // Admin will edit this later
+        $validated['tanggal'] = now()->addMonth()->toDateString(); // Admin will edit this later
         $validated['status'] = 'pending_approval';
         $validated['is_external'] = true;
         $validated['lokasi'] = 'Sanggar Mulya Bhakti'; // Default location
         $validated['kategori'] = 'midhang_sore';
+        $validated['level'] = 'Lokal';
 
         Event::create($validated);
 
@@ -50,9 +79,13 @@ class EventController extends Controller {
         $validated = $request->validate([
             'event_id'      => 'required|exists:events,id',
             'nama_peserta'  => 'required|string|max:255',
-            'no_hp'         => 'required|string|max:20',
+            'no_hp'         => 'required|string|max:30',
             'asal_instansi' => 'nullable|string|max:255',
-            'bukti_transfer'=> 'nullable|image|max:3072'
+            'bukti_transfer'=> 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120'
+        ], [
+            'bukti_transfer.image' => 'Bukti transfer harus berupa gambar.',
+            'bukti_transfer.mimes' => 'Bukti transfer harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'bukti_transfer.max'   => 'Ukuran bukti transfer maksimal 5 MB.',
         ]);
 
         $event = Event::findOrFail($request->event_id);
@@ -61,7 +94,15 @@ class EventController extends Controller {
         $validated['order_id'] = 'EVT-' . \Illuminate\Support\Str::uuid();
         
         if ($request->hasFile('bukti_transfer')) {
-            $validated['bukti_transfer'] = $request->file('bukti_transfer')->store('bukti_transfer', 'public');
+            $file = $request->file('bukti_transfer');
+            if (!$file->isValid()) {
+                return back()->withInput()->with('error', 'Gagal mengunggah bukti transfer. Pastikan ukuran file maksimal 5 MB.');
+            }
+            $storedPath = $file->store('bukti_transfer', 'public');
+            if (!$storedPath) {
+                return back()->withInput()->with('error', 'Gagal menyimpan bukti transfer ke server.');
+            }
+            $validated['bukti_transfer'] = $storedPath;
             $validated['status_pembayaran'] = 'menunggu_verifikasi';
         } else {
             $validated['status_pembayaran'] = $event->is_berbayar ? 'menunggu_verifikasi' : 'gratis';

@@ -50,6 +50,7 @@ docker exec -t sanggar-web chmod -R 777 /var/www/html/bootstrap/cache
 
 # 5. Ensure storage symlink
 echo "🔗 5. Ensuring storage symlink..."
+docker exec -t sanggar-web sh -c 'if [ -d public/storage ] && [ ! -L public/storage ]; then rm -rf public/storage; fi'
 docker exec -t sanggar-web php artisan storage:link || true
 
 # 6. Run database migrations

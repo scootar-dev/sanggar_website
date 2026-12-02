@@ -13,6 +13,52 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class UjianController extends Controller
 {
+    public function index()
+    {
+        Event::autoUpdateStatus();
+        $user = Auth::user();
+
+        if ($user->tipe_anggota !== 'anggota_tetap') {
+            return redirect()->route('dashboard')
+                ->with('error', 'Menu Ujian Midhang Sore hanya tersedia untuk Anggota Tetap.');
+        }
+
+        $totalSesi = Kehadiran::where('user_id', $user->id)->count();
+        $totalHadir = Kehadiran::where('user_id', $user->id)->where('status', 'hadir')->count();
+        $persenKehadiran = $totalSesi > 0 ? round(($totalHadir / $totalSesi) * 100, 2) : 0;
+
+        $midhangEvents = Event::where('kategori', 'midhang_sore')
+            ->where('status', 'akan_datang')
+            ->whereDate('tanggal', '>=', now()->toDateString())
+            ->orderBy('tanggal')
+            ->get();
+
+        $tarianList = Tarian::where('aktif', true)->orderBy('nama')->get();
+
+        $ujianSaya = UjianPendaftaran::with(['event', 'tarian'])
+            ->where('user_id', $user->id)
+            ->orderByDesc('created_at')
+            ->get()
+            ->map(function ($item) use ($user) {
+                $item->rapor = RaporPagelaran::where([
+                    'event_id'  => $item->event_id,
+                    'user_id'   => $user->id,
+                    'tarian_id' => $item->tarian_id,
+                ])->first();
+                return $item;
+            });
+
+        return view('pages.ujian', compact(
+            'user',
+            'totalSesi',
+            'totalHadir',
+            'persenKehadiran',
+            'midhangEvents',
+            'tarianList',
+            'ujianSaya'
+        ));
+    }
+
     public function daftar(Request $request)
     {
         $request->validate([
