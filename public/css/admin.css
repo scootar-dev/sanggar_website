@@ -312,6 +312,12 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 .file-preview img { max-height: 120px; border-radius: var(--radius-sm); margin: 0 auto; border: 1px solid var(--border); }
 
 /* ── TABLE ── */
+.admin-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px 0; }
+.admin-pagination-summary { font-size: .8rem; color: var(--muted); }
+.admin-pagination-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.admin-pagination-links .btn { min-width: 36px; justify-content: center; }
+.admin-pagination-links [aria-disabled="true"] { opacity: .45; cursor: default; pointer-events: none; }
+.admin-pagination-gap { padding: 0 4px; color: var(--muted); }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 thead th {

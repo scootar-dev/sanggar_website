@@ -41,12 +41,14 @@
                     <td>@if($t->video_url)<span class="chip chip--green">▶ Ada</span>@else<span class="chip chip--gray">-</span>@endif</td>
                     <td><span class="chip {{ $t->unggulan ? 'chip--orange' : 'chip--gray' }}">{{ $t->unggulan ? '★ Ya' : 'Tidak' }}</span></td>
                     <td><span class="chip {{ $t->aktif ? 'chip--green' : 'chip--gray' }}">{{ $t->aktif ? 'Tampil' : 'Tersembunyi' }}</span></td>
-                    <td class="td-actions">
+                    <td>
+                        <div class="td-actions">
                         <a href="{{ route('admin.tarian.edit',$t->id) }}" class="btn btn-secondary btn-sm">Edit</a>
                         <form method="POST" action="{{ route('admin.tarian.destroy',$t->id) }}" style="display:inline">
                             @csrf @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda yakin ingin menghapus tarian \'{{ $t->nama }}\'? Tindakan ini tidak dapat dibatalkan.')">Hapus</button>
                         </form>
+                        </div>
                     </td>
                 </tr>
                 @empty
@@ -55,6 +57,6 @@
             </tbody>
         </table>
     </div>
-    <div style="padding:0 16px">{{ $tarian->links() }}</div>
+    <div style="padding:0 16px">{{ $tarian->onEachSide(1)->links('admin.partials.pagination') }}</div>
 </div>
 @endsection
