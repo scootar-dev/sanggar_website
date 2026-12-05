@@ -20,22 +20,18 @@
         </div>
     @endif
 
-    {{-- SYARAT KEHADIRAN --}}
+    {{-- INFORMASI KEHADIRAN --}}
     <div style="background:#fff;border-radius:18px;border:1px solid var(--border);padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
         <div style="display:flex;align-items:center;gap:16px;">
-            <div style="width:52px;height:52px;border-radius:14px;background:{{ $persenKehadiran >= 75 ? '#E8F5E9' : '#FEF2F2' }};color:{{ $persenKehadiran >= 75 ? '#2E7D32' : '#DC2626' }};display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:900;">
+            <div style="width:52px;height:52px;border-radius:14px;background:#EEF2FF;color:#4f46e5;display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:900;">
                 {{ round($persenKehadiran) }}%
             </div>
             <div>
-                <div style="font-size:.75rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Syarat Kehadiran Minimal 75%</div>
+                <div style="font-size:.75rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Informasi Kehadiran</div>
                 <div style="font-size:1.05rem;font-weight:800;color:var(--dark);margin-top:2px;">
                     Kehadiran Anda: {{ $persenKehadiran }}% ({{ $totalHadir }} dari {{ $totalSesi }} sesi hadir)
                 </div>
-                @if($persenKehadiran >= 75)
-                    <div style="font-size:.82rem;color:#2E7D32;font-weight:600;margin-top:2px;">✓ Anda memenuhi syarat untuk mendaftar ujian.</div>
-                @else
-                    <div style="font-size:.82rem;color:#DC2626;font-weight:600;margin-top:2px;">⚠️ Kehadiran minimal 75% diperlukan sebelum dapat mendaftar ujian.</div>
-                @endif
+                <div style="font-size:.82rem;color:var(--muted);font-weight:600;margin-top:2px;">Silakan mendaftar ujian sesuai arahan pihak sanggar. Pendaftaran akan dikonfirmasi oleh admin.</div>
             </div>
         </div>
     </div>
@@ -73,9 +69,8 @@
 
                         <button type="button"
                             onclick="bukaModalDaftarUjian({{ $ev->id }}, '{{ addslashes($ev->nama) }}')"
-                            style="width:100%;padding:11px 16px;border-radius:10px;border:none;font-weight:700;font-size:.875rem;cursor:{{ $persenKehadiran >= 75 ? 'pointer' : 'not-allowed' }};background:{{ $persenKehadiran >= 75 ? '#4f46e5' : '#CBD5E1' }};color:#fff;"
-                            {{ $persenKehadiran < 75 ? 'disabled' : '' }}>
-                            {{ $persenKehadiran >= 75 ? 'Daftar Ujian Ini →' : 'Kehadiran Belum 75%' }}
+                            style="width:100%;padding:11px 16px;border-radius:10px;border:none;font-weight:700;font-size:.875rem;cursor:pointer;background:#4f46e5;color:#fff;">
+                            Daftar Ujian Ini →
                         </button>
                     </div>
                     @endforeach

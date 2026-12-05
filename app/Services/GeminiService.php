@@ -310,7 +310,7 @@ class GeminiService
                     'nama'        => 'Midhang Sore',
                     'penjelasan'  => 'Midhang Sore adalah program platform kolaborasi terbuka di Sanggar Mulya Bhakti. Ini adalah wadah bagi seniman, koreografer, dan penggiat budaya dari luar sanggar untuk berbagi ilmu melalui workshop atau kelas khusus. Pengajuan dilakukan melalui formulir di halaman Event website, dan setelah disetujui admin, acara akan tayang di jadwal sanggar.',
                     'syarat'      => ['Karya/Workshop berkaitan dengan seni pertunjukan (Tari, Musik, Teater)', 'Memiliki portofolio yang jelas', 'Jadwal pelaksanaan didiskusikan lebih lanjut'],
-                    'ujian'       => 'Midhang Sore juga berfungsi sebagai ujian kenaikan tingkat bagi anggota tetap sanggar. Anggota tetap dengan kehadiran minimal 75% dapat mendaftar ujian Midhang Sore untuk naik tingkat.',
+                    'ujian'       => 'Midhang Sore juga berfungsi sebagai ujian kenaikan tingkat bagi anggota tetap sanggar. Anggota tetap dapat mendaftar ujian Midhang Sore sesuai arahan pihak sanggar tanpa syarat minimal persentase kehadiran. Pendaftaran menunggu konfirmasi admin.',
                     'fasilitas'   => 'Aula luas & sound system, audiens 100+ anggota aktif',
                 ],
                 'studi_budaya' => [

@@ -38,17 +38,10 @@ class UjianApiController extends Controller
             ], 400);
         }
 
-        // 3. Cek Kehadiran
+        // 3. Catat kehadiran sebagai informasi pendaftaran
         $totalSesi = Kehadiran::where('user_id', $user->id)->count();
         $totalHadir = Kehadiran::where('user_id', $user->id)->where('status', 'hadir')->count();
         $persenKehadiran = $totalSesi > 0 ? round(($totalHadir / $totalSesi) * 100, 2) : 0;
-
-        if ($persenKehadiran < 75) {
-            return response()->json([
-                'success' => false,
-                'message' => "Kehadiran Anda saat ini baru {$persenKehadiran}%. Minimal kehadiran adalah 75% untuk mendaftar."
-            ], 422);
-        }
 
         // 4. Cek double pendaftaran
         $exists = UjianPendaftaran::where([

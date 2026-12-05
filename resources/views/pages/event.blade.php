@@ -99,11 +99,7 @@
                     $persenKehadiran = $totalSesi > 0 ? round(($totalHadir / $totalSesi) * 100, 2) : 0;
                 @endphp
                 <strong style="display: block; color: #0369a1; font-size: 0.875rem;">Kehadiran Anda Saat Ini: {{ $persenKehadiran }}%</strong>
-                @if($persenKehadiran >= 75)
-                    <p style="margin: 3px 0 0 0; font-size: 0.8rem; color: #0284c7;">✓ Memenuhi syarat (Minimal 75%).</p>
-                @else
-                    <p style="margin: 3px 0 0 0; font-size: 0.8rem; color: #b91c1c; font-weight: 700;">⚠️ Belum memenuhi syarat minimal 75%.</p>
-                @endif
+                <p style="margin: 3px 0 0 0; font-size: 0.8rem; color: #0284c7;">Silakan mendaftar sesuai arahan pihak sanggar. Pendaftaran akan dikonfirmasi oleh admin.</p>
             </div>
 
             <div style="margin-bottom: 20px;">
@@ -121,7 +117,7 @@
                 <textarea name="catatan" rows="3" placeholder="Misal: Sudah mempelajari materi tarian ini selama 6 bulan..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; resize: none; outline: none;"></textarea>
             </div>
 
-            <button type="submit" class="btn-cta" style="width: 100%; border-radius: 8px; background: #4f46e5; border: none; color: white; padding: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.2s;" {{ $persenKehadiran < 75 ? 'disabled' : '' }}>
+            <button type="submit" class="btn-cta" style="width: 100%; border-radius: 8px; background: #4f46e5; border: none; color: white; padding: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.2s;">
                 Kirim Pendaftaran Ujian 🚀
             </button>
         </form>

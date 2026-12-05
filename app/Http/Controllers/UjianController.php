@@ -85,11 +85,6 @@ class UjianController extends Controller
         $totalHadir = Kehadiran::where('user_id', $user->id)->where('status', 'hadir')->count();
         $persenKehadiran = $totalSesi > 0 ? round(($totalHadir / $totalSesi) * 100, 2) : 0;
 
-        // Gate check 75% kehadiran
-        if ($persenKehadiran < 75) {
-            return back()->with('error', "Kehadiran Anda saat ini baru {$persenKehadiran}%. Minimal kehadiran adalah 75% untuk dapat mendaftar ujian.");
-        }
-
         // 4. Cek double pendaftaran
         $exists = UjianPendaftaran::where([
             'user_id'   => $user->id,
