@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Laporan Data Tarian</title>
+    <title>Laporan Data Tarian/Gamelan</title>
     <style>
         body { font-family: sans-serif; font-size: 11px; color: #333; line-height: 1.4; }
         .header { text-align: center; border-bottom: 2px solid #C65D2E; padding-bottom: 10px; margin-bottom: 20px; }
@@ -19,7 +19,7 @@
 <body>
     <div class="header">
         <h2>SANGGAR MULYA BHAKTI</h2>
-        <p>Laporan Data Koleksi Tarian Tradisional Indramayu</p>
+        <p>Laporan Data Koleksi Tarian dan Gamelan Tradisional Indramayu</p>
         <p>Dicetak pada: {{ now()->translatedFormat('d F Y H:i') }}</p>
     </div>
 
@@ -27,7 +27,7 @@
         <thead>
             <tr>
                 <th width="5%">No</th>
-                <th width="25%">Nama Tarian</th>
+                <th width="25%">Nama Tarian/Gamelan</th>
                 <th width="15%">Asal</th>
                 <th width="15%">Kategori</th>
                 <th width="30%">Fungsi</th>

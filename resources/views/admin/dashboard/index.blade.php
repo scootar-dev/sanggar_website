@@ -51,7 +51,7 @@
         </div>
         <div>
             <div class="stat-num">{{ $stats['tarian'] }}</div>
-            <div class="stat-label">Arsip Tarian</div>
+            <div class="stat-label">Arsip Tarian/Gamelan</div>
         </div>
     </div>
     <div class="stat-card" onclick="location.href='{{ route('admin.profil.index') }}#pelatih'" style="cursor:pointer">
@@ -104,7 +104,7 @@
                     <div class="qa-icon" style="background:#EA580C">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
                     </div>
-                    <span>Tambah Tarian</span>
+                    <span>Tambah Tarian/Gamelan</span>
                 </a>
                 <a href="{{ route('admin.anggota.create') }}" class="quick-action-btn" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-color:#FCD34D">
                     <div class="qa-icon" style="background:#D97706">

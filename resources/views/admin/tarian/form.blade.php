@@ -1,10 +1,10 @@
 @extends('admin.layouts.app')
-@section('title', $mode==='create' ? 'Tambah Tarian' : 'Edit Tarian')
+@section('title', $mode==='create' ? 'Tambah Tarian/Gamelan' : 'Edit Tarian/Gamelan')
 @section('content')
 
 <div class="page-header">
     <div class="page-header-text">
-        <h1>{{ $mode==='create' ? 'Tambah Tarian Baru' : 'Edit: '.$tarian->nama }}</h1>
+        <h1>{{ $mode==='create' ? 'Tambah Tarian/Gamelan Baru' : 'Edit Tarian/Gamelan: '.$tarian->nama }}</h1>
     </div>
     <a href="{{ route('admin.tarian.index') }}" class="btn btn-secondary">← Kembali</a>
 </div>
@@ -18,7 +18,7 @@
 <div class="admin-responsive-grid" style="display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start">
     <div style="display:flex;flex-direction:column;gap:20px">
         <div class="card">
-            <div class="card-header"><span class="card-title">Informasi Tarian</span></div>
+            <div class="card-header"><span class="card-title">Informasi Tarian/Gamelan</span></div>
             <div class="card-body">
                 @if($errors->any())
                 <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:14px;margin-bottom:20px;color:#DC2626;font-size:.875rem">
@@ -27,7 +27,7 @@
                 @endif
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Nama Tarian <span class="required">*</span></label>
+                        <label>Nama Tarian/Gamelan <span class="required">*</span></label>
                         <input type="text" name="nama" class="form-control" value="{{ old('nama',$tarian->nama) }}" placeholder="Tari Topeng Kelana" required>
                     </div>
                     <div class="form-group">
@@ -65,7 +65,7 @@
                 </div>
                 <div class="form-group" style="margin-top:16px">
                     <label>Deskripsi Lengkap <span class="required">*</span></label>
-                    <textarea name="deskripsi" class="form-control" rows="6" placeholder="Tuliskan cerita dan sejarah lengkap tarian ini..." required>{{ old('deskripsi',$tarian->deskripsi) }}</textarea>
+                    <textarea name="deskripsi" class="form-control" rows="6" placeholder="Tuliskan cerita dan sejarah lengkap tarian atau gamelan ini..." required>{{ old('deskripsi',$tarian->deskripsi) }}</textarea>
                 </div>
                 <div class="form-group" style="margin-top:16px">
                     <label>URL Video YouTube (Embed)</label>
@@ -78,7 +78,7 @@
 
     <div style="display:flex;flex-direction:column;gap:20px">
         <div class="card">
-            <div class="card-header"><span class="card-title">Foto Tarian</span></div>
+            <div class="card-header"><span class="card-title">Foto Tarian/Gamelan</span></div>
             <div class="card-body">
                 <div class="file-upload-area">
                     <input type="file" name="foto" accept="image/*">
@@ -106,7 +106,7 @@
             </div>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
-            💾 {{ $mode==='create' ? 'Simpan Tarian' : 'Perbarui Tarian' }}
+            💾 {{ $mode==='create' ? 'Simpan Tarian/Gamelan' : 'Perbarui Tarian/Gamelan' }}
         </button>
         <a href="{{ route('admin.tarian.index') }}" class="btn btn-secondary" style="width:100%;justify-content:center">Batal</a>
     </div>

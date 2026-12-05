@@ -1,15 +1,15 @@
 @extends('admin.layouts.app')
-@section('title','Arsip Digital Tarian')
+@section('title','Arsip Digital Tarian/Gamelan')
 @section('content')
 
 <div class="page-header">
     <div class="page-header-text">
-        <h1>Arsip Digital Tarian</h1>
-        <p>Kelola koleksi tarian tradisional yang ditampilkan di website.</p>
+        <h1>Arsip Digital Tarian/Gamelan</h1>
+        <p>Kelola koleksi tarian dan gamelan tradisional yang ditampilkan di website.</p>
     </div>
     <div class="page-header-actions">
         <a href="{{ route('admin.tarian.pdf') }}" class="btn btn-secondary" target="_blank">🖨 Cetak PDF</a>
-        <a href="{{ route('admin.tarian.create') }}" class="btn btn-primary">+ Tambah Tarian</a>
+        <a href="{{ route('admin.tarian.create') }}" class="btn btn-primary">+ Tambah Tarian/Gamelan</a>
     </div>
 </div>
 
@@ -17,7 +17,7 @@
     <div class="table-wrap">
         <table>
             <thead>
-                <tr><th>Foto</th><th>Nama Tarian</th><th>Asal</th><th>Jenis</th><th>Kategori</th><th>Video</th><th>Unggulan</th><th>Status</th><th>Aksi</th></tr>
+                <tr><th>Foto</th><th>Nama Tarian/Gamelan</th><th>Asal</th><th>Jenis</th><th>Kategori</th><th>Video</th><th>Unggulan</th><th>Status</th><th>Aksi</th></tr>
             </thead>
             <tbody>
                 @forelse($tarian as $t)
@@ -50,7 +50,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="8"><div class="empty-state"><h3>Belum ada tarian</h3><p>Tambahkan tarian tradisional pertama.</p><a href="{{ route('admin.tarian.create') }}" class="btn btn-primary">+ Tambah Tarian</a></div></td></tr>
+                <tr><td colspan="9"><div class="empty-state"><h3>Belum ada tarian/gamelan</h3><p>Tambahkan koleksi tarian atau gamelan pertama.</p><a href="{{ route('admin.tarian.create') }}" class="btn btn-primary">+ Tambah Tarian/Gamelan</a></div></td></tr>
                 @endforelse
             </tbody>
         </table>

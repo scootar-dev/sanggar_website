@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Arsip Digital Tari Indramayu')
+@section('title', 'Arsip Digital Tarian/Gamelan Indramayu')
 @section('content')
 
 {{-- HERO --}}
@@ -7,12 +7,12 @@
     <div class="page-hero__bg page-hero__bg--archive"></div>
     <div class="container page-hero__inner">
         <span class="badge">Arsip Digital</span>
-        <h1 class="page-hero__title">Tari <br><em>Tradisional</em></h1>
-        <p class="page-hero__sub">Memperkenalkan dan melestarikan kekayaan seni tari tradisional warisan leluhur yang tak ternilai.</p>
+        <h1 class="page-hero__title">Tarian &amp; Gamelan <br><em>Tradisional</em></h1>
+        <p class="page-hero__sub">Memperkenalkan dan melestarikan kekayaan seni tarian dan gamelan tradisional warisan leluhur yang tak ternilai.</p>
         <div class="archive-search-wrap">
             <div class="archive-search">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="text" id="searchInput" placeholder="Cari nama tarian..." class="archive-search-input">
+                <input type="text" id="searchInput" placeholder="Cari nama tarian atau gamelan..." class="archive-search-input">
             </div>
         </div>
     </div>
@@ -21,7 +21,7 @@
 {{-- FILTER --}}
 <div class="filter-bar">
     <div class="container filter-bar__inner">
-        <button class="filter-btn active" data-filter="semua">Semua Tarian</button>
+        <button class="filter-btn active" data-filter="semua">Semua Tarian/Gamelan</button>
         <button class="filter-btn" data-filter="sakral">🌿 Sakral</button>
         <button class="filter-btn" data-filter="hiburan">🎭 Hiburan</button>
         <button class="filter-btn" data-filter="penyambutan">🌺 Penyambutan</button>
