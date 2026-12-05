@@ -45,7 +45,7 @@
                     </div>
                     <div class="form-group">
                         <label>Kategori <span class="required">*</span></label>
-                        <select name="kategori" class="form-control" required>
+                        <select name="kategori" class="form-control" required onchange="document.getElementById('tarianUjianWrap').hidden = this.value !== 'midhang_sore'">
                             <option value="umum" {{ old('kategori',$event->kategori)==='umum'?'selected':'' }}>Umum</option>
                             <option value="midhang_sore" {{ old('kategori',$event->kategori)==='midhang_sore'?'selected':'' }}>Midhang Sore</option>
                             <option value="studi_budaya" {{ old('kategori',$event->kategori)==='studi_budaya'?'selected':'' }}>Studi Budaya</option>
@@ -80,6 +80,24 @@
                     <label>Deskripsi</label>
                     <textarea name="deskripsi" class="form-control" rows="4" placeholder="Ceritakan detail event ini...">{{ old('deskripsi',$event->deskripsi) }}</textarea>
                 </div>
+            </div>
+        </div>
+
+        <div class="card" id="tarianUjianWrap" {{ old('kategori', $event->kategori) === 'midhang_sore' ? '' : 'hidden' }}>
+            <div class="card-header"><span class="card-title">Tarian yang Diujikan</span></div>
+            <div class="card-body">
+                <p style="font-size:.85rem;color:var(--muted);margin-bottom:16px">Centang tarian yang boleh dipilih peserta pada event ini. Jika tidak ada yang dicentang, pendaftaran ujian belum tersedia. Hanya tarian aktif yang ditampilkan kepada peserta.</p>
+                @php
+                    $pilihanTarian = array_map('intval', old('tarian_ujian_ids', session()->hasOldInput() ? [] : ($event->tarian_ujian_ids ?? [])));
+                @endphp
+                @forelse($tarianList as $tarian)
+                    <label class="form-check" style="margin-bottom:12px">
+                        <input type="checkbox" name="tarian_ujian_ids[]" value="{{ $tarian->id }}" {{ in_array($tarian->id, $pilihanTarian, true) ? 'checked' : '' }}>
+                        <span class="form-check-label">{{ $tarian->nama }}{{ $tarian->aktif ? '' : ' (Tidak aktif)' }}</span>
+                    </label>
+                @empty
+                    <p>Belum ada tarian. Tambahkan melalui menu Tarian terlebih dahulu.</p>
+                @endforelse
             </div>
         </div>
 

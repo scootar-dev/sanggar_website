@@ -160,11 +160,8 @@
 
             <div style="margin-bottom:16px;">
                 <label style="display:block;font-size:.85rem;font-weight:700;margin-bottom:6px;color:var(--dark);">Tarian yang Diujikan *</label>
-                <select name="tarian_id" required style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:.9rem;outline:none;">
+                <select id="memberUjianTarian" name="tarian_id" required style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:.9rem;outline:none;">
                     <option value="" disabled selected>-- Pilih Tarian --</option>
-                    @foreach($tarianList as $t)
-                        <option value="{{ $t->id }}">{{ $t->nama }}</option>
-                    @endforeach
                 </select>
             </div>
 
@@ -173,7 +170,7 @@
                 <textarea name="catatan" rows="3" placeholder="Misal: Sudah mempelajari materi tarian ini selama 6 bulan..." style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:.9rem;resize:vertical;outline:none;"></textarea>
             </div>
 
-            <button type="submit" style="width:100%;border-radius:10px;background:#4f46e5;border:none;color:#fff;padding:12px;font-weight:700;font-size:.95rem;cursor:pointer;">
+            <button id="memberUjianSubmit" type="submit" style="width:100%;border-radius:10px;background:#4f46e5;border:none;color:#fff;padding:12px;font-weight:700;font-size:.95rem;cursor:pointer;">
                 Kirim Pendaftaran Ujian 🚀
             </button>
         </form>
@@ -181,7 +178,13 @@
 </div>
 
 <script>
+const memberTarianUjian = @json($tarianUjianPerEvent);
 function bukaModalDaftarUjian(id, nama) {
+    const tarian = memberTarianUjian[id] || [];
+    const select = document.getElementById('memberUjianTarian');
+    select.replaceChildren(new Option(tarian.length ? '-- Pilih Tarian --' : 'Belum ada tarian ujian yang ditentukan admin', ''));
+    tarian.forEach(item => select.add(new Option(item.nama, item.id)));
+    document.getElementById('memberUjianSubmit').disabled = tarian.length === 0;
     document.getElementById('memberUjianEventId').value = id;
     document.getElementById('memberUjianEventName').innerText = nama;
     document.getElementById('modalMemberUjian').style.display = 'flex';

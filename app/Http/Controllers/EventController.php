@@ -9,8 +9,10 @@ class EventController extends Controller {
         $midhang = Event::where('status', '!=', 'pending_approval')->where('status', '!=', 'selesai')->whereDate('tanggal', '>=', now())->where('kategori', 'midhang_sore')->orderBy('tanggal')->get();
         $studi = Event::where('status', '!=', 'pending_approval')->where('status', '!=', 'selesai')->whereDate('tanggal', '>=', now())->where('kategori', 'studi_budaya')->orderBy('tanggal')->get();
         $pagelaran = Event::where('status', '!=', 'pending_approval')->where('status', '!=', 'selesai')->whereDate('tanggal', '>=', now())->where('kategori', 'pagelaran')->orderBy('tanggal')->get();
-        $tarianList = \App\Models\Tarian::where('aktif', true)->orderBy('nama')->get();
-        return view('pages.event', compact('umum', 'midhang', 'studi', 'pagelaran', 'tarianList'));
+        $tarianUjianPerEvent = $midhang->mapWithKeys(fn ($event) => [
+            $event->id => $event->tarianUjianTersedia()->get(['id', 'nama']),
+        ]);
+        return view('pages.event', compact('umum', 'midhang', 'studi', 'pagelaran', 'tarianUjianPerEvent'));
     }
 
     public function ajukan(\Illuminate\Http\Request $request) {

@@ -33,7 +33,9 @@ class UjianController extends Controller
             ->orderBy('tanggal')
             ->get();
 
-        $tarianList = Tarian::where('aktif', true)->orderBy('nama')->get();
+        $tarianUjianPerEvent = $midhangEvents->mapWithKeys(fn ($event) => [
+            $event->id => $event->tarianUjianTersedia()->get(['id', 'nama']),
+        ]);
 
         $ujianSaya = UjianPendaftaran::with(['event', 'tarian'])
             ->where('user_id', $user->id)
@@ -54,7 +56,7 @@ class UjianController extends Controller
             'totalHadir',
             'persenKehadiran',
             'midhangEvents',
-            'tarianList',
+            'tarianUjianPerEvent',
             'ujianSaya'
         ));
     }
@@ -78,6 +80,10 @@ class UjianController extends Controller
         $event = Event::findOrFail($request->event_id);
         if ($event->kategori !== 'midhang_sore' || $event->status !== 'akan_datang' || $event->tanggal->copy()->endOfDay()->isPast()) {
             return back()->with('error', 'Pendaftaran ujian hanya dibuka untuk event Midhang Sore yang akan datang.');
+        }
+
+        if (!$event->tarianUjianTersedia()->whereKey($request->tarian_id)->exists()) {
+            return back()->with('error', 'Tarian tersebut tidak tersedia untuk ujian pada event ini.');
         }
 
         // 3. Hitung presentase kehadiran anggota

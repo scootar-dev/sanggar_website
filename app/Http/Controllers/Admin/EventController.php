@@ -21,7 +21,8 @@ class EventController extends Controller
     {
         $event = new Event;
         $mode  = 'create';
-        return view('admin.event.form', compact('event', 'mode'));
+        $tarianList = \App\Models\Tarian::orderBy('nama')->get();
+        return view('admin.event.form', compact('event', 'mode', 'tarianList'));
     }
 
     public function store(Request $request)
@@ -43,7 +44,8 @@ class EventController extends Controller
     {
         $event = Event::findOrFail($id);
         $mode  = 'edit';
-        return view('admin.event.form', compact('event', 'mode'));
+        $tarianList = \App\Models\Tarian::orderBy('nama')->get();
+        return view('admin.event.form', compact('event', 'mode', 'tarianList'));
     }
 
     public function update(Request $request, $id)
@@ -87,7 +89,7 @@ class EventController extends Controller
 
     private function validateEvent(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'nama'            => 'required|string|max:255',
             'lokasi'          => 'required|string|max:255',
             'tanggal'         => 'required|date',
@@ -101,7 +103,12 @@ class EventController extends Controller
             'harga_tiket'     => 'nullable|integer|min:0',
             'status'          => 'required|in:akan_datang,selesai',
             'foto'            => 'nullable|image|max:5120',
+            'tarian_ujian_ids' => 'nullable|array',
+            'tarian_ujian_ids.*' => 'integer|distinct|exists:tarian,id',
         ]);
+        $data['tarian_ujian_ids'] = $data['kategori'] === 'midhang_sore'
+            ? array_map('intval', $data['tarian_ujian_ids'] ?? []) : [];
+        return $data;
     }
 
     private function handleFoto(Request $request, array $data, ?Event $event = null): array

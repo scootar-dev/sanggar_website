@@ -10,7 +10,7 @@ class Event extends Model {
         'nama','lokasi','tanggal','kategori','level','hasil',
         'deskripsi','foto','penghargaan','jumlah_penonton','unggulan','status',
         'is_external','nama_pengaju','no_hp_pengaju','portofolio_link','catatan_pengaju',
-        'is_berbayar','harga_tiket','foto_pengaju','sinopsis_link'
+        'is_berbayar','harga_tiket','foto_pengaju','sinopsis_link','tarian_ujian_ids'
     ];
     protected $casts = [
         'tanggal'     => 'date',
@@ -18,10 +18,16 @@ class Event extends Model {
         'unggulan'    => 'boolean',
         'is_external' => 'boolean',
         'is_berbayar' => 'boolean',
+        'tarian_ujian_ids' => 'array',
     ];
 
     public function peserta() {
         return $this->hasMany(PesertaEvent::class);
+    }
+
+    public function tarianUjianTersedia()
+    {
+        return Tarian::where('aktif', true)->whereIn('id', $this->tarian_ujian_ids ?? [])->orderBy('nama');
     }
 
     /**

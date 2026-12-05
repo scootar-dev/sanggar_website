@@ -38,6 +38,13 @@ class UjianApiController extends Controller
             ], 400);
         }
 
+        if (!$event->tarianUjianTersedia()->whereKey($request->tarian_id)->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Tarian tersebut tidak tersedia untuk ujian pada event ini.',
+            ], 422);
+        }
+
         // 3. Catat kehadiran sebagai informasi pendaftaran
         $totalSesi = Kehadiran::where('user_id', $user->id)->count();
         $totalHadir = Kehadiran::where('user_id', $user->id)->where('status', 'hadir')->count();
