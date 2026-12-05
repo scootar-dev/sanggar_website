@@ -124,6 +124,7 @@
                                 {{ $badgeLabel }}
                             </span>
                             @if($uj->rapor)
+                                @include('partials.nilai-tiga-aspek', ['rapor' => $uj->rapor])
                                 <span style="font-size:.8rem;font-weight:800;padding:5px 12px;border-radius:20px;background:{{ $uj->rapor->lulus ? '#E8F5E9' : '#FFF8E1' }};color:{{ $uj->rapor->lulus ? '#2E7D32' : '#E65100' }};">
                                     Nilai: {{ $uj->rapor->nilai_akhir }} ({{ $uj->rapor->predikat }})
                                 </span>

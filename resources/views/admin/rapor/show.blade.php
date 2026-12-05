@@ -40,11 +40,7 @@
                 
                 <div class="rapor-detail-grid" style="background:#F9FAFB;border-radius:6px;padding:12px;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.85rem">
                     <div style="display:flex;justify-content:space-between"><span>Tarian:</span> <strong>{{ $rapor->tarian->nama }}</strong></div>
-                    <div style="display:flex;justify-content:space-between"><span>Kehadiran:</span> <strong>{{ $rapor->nilai_kehadiran }}%</strong></div>
-                    <div style="display:flex;justify-content:space-between"><span>Teknik:</span> <strong>{{ $rapor->nilai_teknik }}</strong></div>
-                    <div style="display:flex;justify-content:space-between"><span>Hafalan:</span> <strong>{{ $rapor->nilai_hafalan }}</strong></div>
-                    <div style="display:flex;justify-content:space-between"><span>Ekspresi:</span> <strong>{{ $rapor->nilai_ekspresi }}</strong></div>
-                    <div style="display:flex;justify-content:space-between"><span>Penampilan:</span> <strong>{{ $rapor->nilai_penampilan }}</strong></div>
+                    @include('partials.nilai-tiga-aspek', ['rapor' => $rapor])
                 </div>
                 
                 @if($rapor->catatan)

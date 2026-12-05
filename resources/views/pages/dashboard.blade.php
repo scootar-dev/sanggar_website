@@ -582,7 +582,7 @@
                             </span>
                         </div>
 
-                        {{-- RAPOR --}}
+                                {{-- RAPOR --}}
                         @if($uj->rapor)
                             <div style="margin-top:8px;padding:8px 10px;background:{{ $uj->rapor->lulus ? '#E8F5E9' : '#FFF8E1' }};border-radius:8px">
                                 <div style="font-size:.72rem;color:#555;margin-bottom:2px">
@@ -591,6 +591,7 @@
                                 <div style="font-size:1rem;font-weight:900;color:{{ $uj->rapor->lulus ? '#2E7D32' : '#E65100' }}">
                                     {{ $uj->rapor->nilai_akhir }} — {{ $uj->rapor->predikat }}
                                 </div>
+                                @include('partials.nilai-tiga-aspek', ['rapor' => $uj->rapor])
                                 <div style="font-size:.7rem;color:{{ $uj->rapor->lulus ? '#2E7D32' : '#E65100' }};font-weight:700">
                                     {{ $uj->rapor->lulus ? '🎉 LULUS' : '📚 Belum Lulus' }}
                                 </div>

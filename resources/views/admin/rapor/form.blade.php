@@ -28,11 +28,9 @@
                     <thead style="background:#F9FAFB">
                         <tr>
                             <th style="width:250px">Nama & Tarian</th>
-                            <th style="width:100px;text-align:center" title="Berdasarkan absensi otomatis (10%)">Kehadiran</th>
-                            <th style="width:110px">Teknik (25%)</th>
-                            <th style="width:110px">Hafalan (25%)</th>
-                            <th style="width:110px">Ekspresi (20%)</th>
-                            <th style="width:110px">Penampilan (20%)</th>
+                            <th style="width:110px">Wiraga</th>
+                            <th style="width:110px">Wirama</th>
+                            <th style="width:110px">Wirasa</th>
                             <th>Catatan Pelatih</th>
                         </tr>
                     </thead>
@@ -50,24 +48,11 @@
                                 <span class="badge" style="background:#DCFCE7;color:#166534;font-size:0.65rem;margin-top:4px">✓ Notif Terkirim</span>
                                 @endif
                             </td>
-                            <td style="text-align:center">
-                                <input type="hidden" name="rapor[{{$i}}][nilai_kehadiran]" value="{{ $anggota->persen_kehadiran }}">
-                                <div style="font-size:1.1rem;font-weight:700;color:{{ $anggota->persen_kehadiran >= 80 ? '#10B981' : ($anggota->persen_kehadiran >= 50 ? '#F59E0B' : '#EF4444') }}">
-                                    {{ $anggota->persen_kehadiran }}%
-                                </div>
-                            </td>
+                            @foreach(['wiraga', 'wirama', 'wirasa'] as $aspek)
                             <td>
-                                <input type="number" name="rapor[{{$i}}][nilai_teknik]" class="form-control" style="width:100%" min="0" max="100" value="{{ old('rapor.'.$i.'.nilai_teknik', $anggota->rapor->nilai_teknik ?? '') }}" placeholder="0-100" required>
+                                <input type="number" name="rapor[{{$i}}][nilai_{{$aspek}}]" aria-label="Nilai {{ ucfirst($aspek) }}" class="form-control" style="width:100%" min="0" max="100" value="{{ old('rapor.'.$i.'.nilai_'.$aspek, $anggota->rapor?->{'nilai_'.$aspek} ?? '') }}" placeholder="0-100" required>
                             </td>
-                            <td>
-                                <input type="number" name="rapor[{{$i}}][nilai_hafalan]" class="form-control" style="width:100%" min="0" max="100" value="{{ old('rapor.'.$i.'.nilai_hafalan', $anggota->rapor->nilai_hafalan ?? '') }}" placeholder="0-100" required>
-                            </td>
-                            <td>
-                                <input type="number" name="rapor[{{$i}}][nilai_ekspresi]" class="form-control" style="width:100%" min="0" max="100" value="{{ old('rapor.'.$i.'.nilai_ekspresi', $anggota->rapor->nilai_ekspresi ?? '') }}" placeholder="0-100" required>
-                            </td>
-                            <td>
-                                <input type="number" name="rapor[{{$i}}][nilai_penampilan]" class="form-control" style="width:100%" min="0" max="100" value="{{ old('rapor.'.$i.'.nilai_penampilan', $anggota->rapor->nilai_penampilan ?? '') }}" placeholder="0-100" required>
-                            </td>
+                            @endforeach
                             <td>
                                 <textarea name="rapor[{{$i}}][catatan]" class="form-control" rows="2" placeholder="Catatan perkembangan..." style="width:100%">{{ old('rapor.'.$i.'.catatan', $anggota->rapor->catatan ?? '') }}</textarea>
                             </td>
@@ -76,7 +61,7 @@
                         
                         @if($anggotaTetap->isEmpty())
                         <tr>
-                            <td colspan="7" style="text-align:center;padding:30px;color:var(--muted)">Belum ada anggota tetap yang aktif saat ini.</td>
+                            <td colspan="5" style="text-align:center;padding:30px;color:var(--muted)">Belum ada anggota tetap yang aktif saat ini.</td>
                         </tr>
                         @endif
                     </tbody>

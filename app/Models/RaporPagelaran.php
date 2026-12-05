@@ -11,11 +11,22 @@ class RaporPagelaran extends Model
 
     protected $table = 'rapor_pagelaran';
 
+    protected $attributes = [
+        'nilai_teknik' => 0,
+        'nilai_hafalan' => 0,
+        'nilai_ekspresi' => 0,
+        'nilai_penampilan' => 0,
+        'nilai_kehadiran' => 0,
+    ];
+
     protected $fillable = [
         'event_id',
         'user_id',
         'tarian_id',
         'pelatih_id',
+        'nilai_wiraga',
+        'nilai_wirama',
+        'nilai_wirasa',
         'nilai_teknik',
         'nilai_hafalan',
         'nilai_ekspresi',
@@ -53,12 +64,11 @@ class RaporPagelaran extends Model
         parent::boot();
 
         static::saving(function ($rapor) {
+            if ($rapor->nilai_wiraga === null || $rapor->nilai_wirama === null || $rapor->nilai_wirasa === null) {
+                return;
+            }
             $rapor->nilai_akhir = round(
-                ($rapor->nilai_teknik * 0.25) +
-                ($rapor->nilai_hafalan * 0.25) +
-                ($rapor->nilai_ekspresi * 0.20) +
-                ($rapor->nilai_penampilan * 0.20) +
-                ($rapor->nilai_kehadiran * 0.10),
+                ($rapor->nilai_wiraga + $rapor->nilai_wirama + $rapor->nilai_wirasa) / 3,
                 2
             );
 

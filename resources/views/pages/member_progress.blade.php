@@ -26,6 +26,7 @@
         <article style="padding:16px;margin:12px 0;background:#fff;border:1px solid #ddd;border-radius:12px">
             <h3>{{ $item->event->nama ?? 'Event' }} — {{ $item->tarian->nama ?? 'Tarian' }}</h3>
             <p>Nilai akhir: {{ $item->nilai_akhir }} · {{ $item->predikat }} · {{ $item->lulus ? 'Lulus' : 'Belum lulus' }}</p>
+            @include('partials.nilai-tiga-aspek', ['rapor' => $item])
             <dl>
                 @foreach(['teknik', 'hafalan', 'ekspresi', 'penampilan', 'kehadiran'] as $komponen)
                     <dt>{{ ucfirst($komponen) }}</dt><dd>{{ $item->{'nilai_'.$komponen} }}</dd>

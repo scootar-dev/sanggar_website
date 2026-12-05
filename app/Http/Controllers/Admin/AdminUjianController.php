@@ -112,11 +112,9 @@ class AdminUjianController extends Controller
             'rapor' => 'required|array',
             'rapor.*.user_id' => 'required|exists:users,id',
             'rapor.*.tarian_id' => 'required|exists:tarian,id',
-            'rapor.*.nilai_kehadiran' => 'required|numeric|min:0|max:100',
-            'rapor.*.nilai_teknik' => 'required|numeric|min:0|max:100',
-            'rapor.*.nilai_hafalan' => 'required|numeric|min:0|max:100',
-            'rapor.*.nilai_ekspresi' => 'required|numeric|min:0|max:100',
-            'rapor.*.nilai_penampilan' => 'required|numeric|min:0|max:100',
+            'rapor.*.nilai_wiraga' => 'required|integer|min:0|max:100',
+            'rapor.*.nilai_wirama' => 'required|integer|min:0|max:100',
+            'rapor.*.nilai_wirasa' => 'required|integer|min:0|max:100',
             'rapor.*.catatan' => 'nullable|string',
         ]);
 
@@ -134,11 +132,9 @@ class AdminUjianController extends Controller
                 ],
                 [
                     'pelatih_id'       => $pelatihId,
-                    'nilai_kehadiran'  => $data['nilai_kehadiran'],
-                    'nilai_teknik'     => $data['nilai_teknik'],
-                    'nilai_hafalan'    => $data['nilai_hafalan'],
-                    'nilai_ekspresi'   => $data['nilai_ekspresi'],
-                    'nilai_penampilan' => $data['nilai_penampilan'],
+                    'nilai_wiraga' => $data['nilai_wiraga'],
+                    'nilai_wirama' => $data['nilai_wirama'],
+                    'nilai_wirasa' => $data['nilai_wirasa'],
                     'catatan'          => $data['catatan'] ?? null,
                 ]
             );
