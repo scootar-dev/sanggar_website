@@ -25,6 +25,8 @@
                 <th>NAMA TAMU</th>
                 <th>NO. HP</th>
                 <th>TUJUAN</th>
+                <th>TANGGAL MASUK</th>
+                <th>TANGGAL KELUAR</th>
             </tr>
         </thead>
         <tbody>
@@ -34,6 +36,8 @@
                 <td>{{ $p->nama }}</td>
                 <td>{{ $p->no_hp ?? '-' }}</td>
                 <td>{{ $p->tujuan }}</td>
+                <td>{{ $p->tanggal_masuk?->format('d/m/Y') ?? '-' }}</td>
+                <td>{{ $p->tanggal_keluar?->format('d/m/Y') ?? '-' }}</td>
             </tr>
             @endforeach
         </tbody>

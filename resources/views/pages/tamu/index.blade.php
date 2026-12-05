@@ -46,6 +46,19 @@
                         @error('instansi') <p style="color: #DC2626; font-size: .75rem; margin-top: 5px; font-weight: 600;">{{ $message }}</p> @enderror
                     </div>
 
+                    <div style="margin-bottom: 24px;">
+                        <label for="tanggal_masuk" style="display: block; font-size: .85rem; font-weight: 700; color: var(--dark); margin-bottom: 8px;">Tanggal Masuk (Opsional)</label>
+                        <input type="date" id="tanggal_masuk" name="tanggal_masuk" class="form-input" value="{{ old('tanggal_masuk') }}" style="width: 100%; min-width: 0; padding: 14px; border-radius: 12px; border: 1px solid var(--border); font-family: inherit;">
+                        @error('tanggal_masuk') <p style="color: #DC2626; font-size: .75rem; margin-top: 5px; font-weight: 600;">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <label for="tanggal_keluar" style="display: block; font-size: .85rem; font-weight: 700; color: var(--dark); margin-bottom: 8px;">Tanggal Keluar (Opsional)</label>
+                        <input type="date" id="tanggal_keluar" name="tanggal_keluar" class="form-input" value="{{ old('tanggal_keluar') }}" style="width: 100%; min-width: 0; padding: 14px; border-radius: 12px; border: 1px solid var(--border); font-family: inherit;">
+                        <p style="color: var(--muted); font-size: .75rem; margin-top: 5px;">Isi tanggal masuk dan keluar jika menginap. Boleh dikosongkan jika tidak menginap atau tanggal belum diketahui.</p>
+                        @error('tanggal_keluar') <p style="color: #DC2626; font-size: .75rem; margin-top: 5px; font-weight: 600;">{{ $message }}</p> @enderror
+                    </div>
+
                     <div style="margin-bottom: 32px;">
                         <label style="display: block; font-size: .85rem; font-weight: 700; color: var(--dark); margin-bottom: 8px;">Tujuan Kunjungan <span style="color: var(--primary);">*</span></label>
                         <textarea name="tujuan" required class="form-input" placeholder="Misal: Bertemu pelatih, melihat latihan, atau informasi pendaftaran" style="width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--border); font-family: inherit; min-height: 100px; resize: none;">{{ old('tujuan') }}</textarea>

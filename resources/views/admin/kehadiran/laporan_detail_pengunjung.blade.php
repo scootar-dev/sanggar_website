@@ -16,7 +16,7 @@
     </div>
 </div>
 
-<div style="background:#fff;border-radius:16px;border:1px solid var(--border);overflow:hidden">
+<div style="background:#fff;border-radius:16px;border:1px solid var(--border);overflow-x:auto">
     <table style="width:100%;border-collapse:collapse">
         <thead style="background:#FAFAF8">
             <tr>
@@ -24,6 +24,8 @@
                 <th style="padding:16px 24px;text-align:left;font-size:.75rem;color:var(--muted)">NAMA TAMU</th>
                 <th style="padding:16px 24px;text-align:left;font-size:.75rem;color:var(--muted)">NO. HP</th>
                 <th style="padding:16px 24px;text-align:left;font-size:.75rem;color:var(--muted)">TUJUAN</th>
+                <th style="padding:16px 24px;text-align:left;font-size:.75rem;color:var(--muted)">TANGGAL MASUK</th>
+                <th style="padding:16px 24px;text-align:left;font-size:.75rem;color:var(--muted)">TANGGAL KELUAR</th>
             </tr>
         </thead>
         <tbody>
@@ -36,9 +38,11 @@
                 <td style="padding:16px 24px;font-weight:700;font-size:.875rem;color:#1565C0">{{ $p->nama }}</td>
                 <td style="padding:16px 24px;font-size:.875rem;color:var(--muted)">{{ $p->no_hp ?? '-' }}</td>
                 <td style="padding:16px 24px;font-size:.875rem;color:#444">{{ $p->tujuan }}</td>
+                <td style="padding:16px 24px;font-size:.875rem">{{ $p->tanggal_masuk?->format('d/m/Y') ?? '-' }}</td>
+                <td style="padding:16px 24px;font-size:.875rem">{{ $p->tanggal_keluar?->format('d/m/Y') ?? '-' }}</td>
             </tr>
             @empty
-            <tr><td colspan="4" style="padding:40px;text-align:center;color:var(--muted)">Belum ada data tamu.</td></tr>
+            <tr><td colspan="6" style="padding:40px;text-align:center;color:var(--muted)">Belum ada data tamu.</td></tr>
             @endforelse
         </tbody>
     </table>

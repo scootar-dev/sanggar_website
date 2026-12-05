@@ -41,8 +41,11 @@ COPY . .
 # 4. Generate final autoloader
 RUN composer dump-autoload --optimize
 
-# Set permissions
-RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+# Set permissions for Laravel & Nginx temp/log directories (Nginx worker runs as www-data)
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
+    && mkdir -p /var/lib/nginx/tmp/client_body /var/lib/nginx/tmp/proxy /var/lib/nginx/tmp/fastcgi /var/lib/nginx/tmp/uwsgi /var/lib/nginx/tmp/scgi \
+    && chown -R www-data:www-data /var/lib/nginx /var/log/nginx \
+    && chmod -R 755 /var/lib/nginx
 
 # Copy Nginx & PHP config
 COPY ./docker/nginx.conf /etc/nginx/nginx.conf

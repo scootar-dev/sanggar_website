@@ -18,9 +18,13 @@ class Pengunjung extends Model
         'tujuan',
         'tanggal',
         'jam',
+        'tanggal_masuk',
+        'tanggal_keluar',
     ];
 
     protected $casts = [
         'tanggal' => 'date',
+        'tanggal_masuk' => 'date',
+        'tanggal_keluar' => 'date',
     ];
 }
