@@ -9,6 +9,17 @@
 </div>
 @endif
 
+@if($errors->any())
+<div role="alert" style="margin-bottom:20px;padding:14px 20px;background:#FEF2F2;border:1px solid #FECACA;border-radius:12px;color:#DC2626">
+    <strong>Perubahan belum tersimpan. Periksa isian berikut:</strong>
+    <ul style="padding-left:20px;margin-top:8px">
+        @foreach($errors->all() as $error)
+            <li>{{ $error }}</li>
+        @endforeach
+    </ul>
+</div>
+@endif
+
 <div class="page-header" style="margin-bottom:24px">
     <div class="page-header-text">
         <h1>Kelola Profil Sanggar</h1>
@@ -134,6 +145,10 @@
             </div>
         </div>
         <div style="margin-top:20px">
+            <div class="form-group">
+                <label>Jumlah Event</label>
+                <input type="number" name="jumlah_event" class="form-control" value="{{ old('jumlah_event', $profil->jumlah_event) }}">
+            </div>
             <button type="submit" class="btn btn-primary">💾 Simpan Profil</button>
         </div>
     </form>

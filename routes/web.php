@@ -73,6 +73,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard',                  [DashboardController::class,   'index'])->name('dashboard');
     Route::post('/dashboard/tambah-sesi',     [\App\Http\Controllers\BookingController::class, 'storeGuest'])->name('dashboard.tambah-sesi');
     Route::get('/penjadwalan',                [PenjadwalanController::class, 'index'])->name('penjadwalan');
+    Route::post('/penjadwalan/rutin', [PenjadwalanController::class, 'daftarRutin'])->name('penjadwalan.rutin.daftar');
+    Route::post('/penjadwalan/rutin/batalkan', [PenjadwalanController::class, 'batalkanRutin'])->name('penjadwalan.rutin.batalkan');
     Route::post('/penjadwalan/daftar',        [PenjadwalanController::class, 'daftar'])->name('penjadwalan.daftar');
     Route::post('/penjadwalan/batalkan/{id}', [PenjadwalanController::class, 'batalkan'])->name('penjadwalan.batalkan');
     Route::get('/penjadwalan/riwayat',        [PenjadwalanController::class, 'riwayatKehadiran'])->name('penjadwalan.kehadiran');

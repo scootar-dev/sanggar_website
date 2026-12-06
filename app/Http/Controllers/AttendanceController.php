@@ -14,6 +14,7 @@ class AttendanceController extends Controller
         $request->validate(['barcode_token' => 'required|string|max:500']);
         $token = $request->barcode_token;
         $user = Auth::user();
+        app(\App\Services\RoutineEnrollmentService::class)->sync($user);
 
         $isDynamic = false;
         $decoded = base64_decode($token, true);

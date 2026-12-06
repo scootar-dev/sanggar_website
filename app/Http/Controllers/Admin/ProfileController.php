@@ -44,7 +44,13 @@ class ProfileController extends Controller
 
     public function updateProfil(Request $request)
     {
-        $request->validate([
+        if (is_array($request->input('misi'))) {
+            $request->merge(['misi' => array_values(array_filter(
+                array_map(fn ($misi) => is_string($misi) ? trim($misi) : $misi, $request->input('misi')),
+                fn ($misi) => $misi !== '' && $misi !== null
+            ))]);
+        }
+        $validated = $request->validate([
             'nama_sanggar'       => 'required|string|max:255',
             'tagline'            => 'nullable|string|max:500',
             'sejarah'            => 'required|string',
@@ -63,10 +69,14 @@ class ProfileController extends Controller
             'jumlah_event'       => 'nullable|integer',
             'foto_profil'        => 'nullable|image|max:5120',
             'foto_sejarah'       => 'nullable|image|max:5120',
+        ], [
+            'misi.required' => 'Isi minimal satu misi sanggar.',
+            'misi.min' => 'Isi minimal satu misi sanggar.',
+            'misi.*.required' => 'Isi misi atau hapus baris yang kosong.',
         ]);
 
         $profil = SanggarProfile::getInstance();
-        $data   = $request->except(['_token', '_method', 'foto_profil', 'foto_sejarah']);
+        $data = \Illuminate\Support\Arr::except($validated, ['foto_profil', 'foto_sejarah']);
 
         // Format dan validasi link media sosial jika diisi
         foreach (['instagram', 'facebook', 'youtube'] as $platform) {
@@ -84,14 +94,24 @@ class ProfileController extends Controller
             }
         }
 
+        $fotoLama = [];
         foreach (['foto_profil', 'foto_sejarah'] as $field) {
             if ($request->hasFile($field)) {
-                if ($profil->$field) Storage::disk('public')->delete($profil->$field);
-                $data[$field] = $request->file($field)->store($field, 'public');
+                $path = $request->file($field)->store($field, 'public');
+                if (!$path) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        $field => 'Foto gagal disimpan. Periksa penyimpanan hosting atau coba tanpa mengganti foto.',
+                    ]);
+                }
+                $data[$field] = $path;
+                $fotoLama[] = $profil->$field;
             }
         }
 
         $profil->update($data);
+        foreach (array_filter($fotoLama) as $path) {
+            Storage::disk('public')->delete($path);
+        }
         return back()->with('success', 'Profil sanggar berhasil diperbarui!');
     }
 

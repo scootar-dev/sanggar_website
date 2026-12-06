@@ -32,6 +32,7 @@ class DashboardController extends Controller
         if ($user->tipe_anggota === 'pengunjung') {return $this->guestDashboard($user);}
 
         /* ----- JADWAL AKTIF SAYA ----- */
+        app(\App\Services\RoutineEnrollmentService::class)->sync($user);
         $jadwalAktif = PendaftaranTari::with(['tarian', 'jadwal'])
             ->where('user_id', $user->id)
             ->where('status', 'aktif')

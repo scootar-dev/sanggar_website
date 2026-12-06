@@ -14,6 +14,7 @@ class PendaftaranTari extends Model
 
     protected $fillable = [
         'user_id',
+        'rutin_key',
         'tarian_id',
         'jadwal_id',
         'tanggal_latihan',

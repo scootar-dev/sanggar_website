@@ -15,6 +15,8 @@ class User extends Authenticatable {
      */
     protected $fillable = [
         'name',
+        'rutin_sejak',
+        'rutin_tarian_id',
         'email',
         'google_id',
         'alamat',
@@ -44,6 +46,7 @@ class User extends Authenticatable {
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'rutin_sejak' => 'datetime',
         'password'          => 'hashed',
         'tgl_kadaluarsa'    => 'date',
     ];

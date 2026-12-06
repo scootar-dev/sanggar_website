@@ -61,6 +61,7 @@ class BookingService
     private function checkCapacity(int $userId, int $danceId, string $date, string $time, ?int $except = null): void
     {
         $sessions = PendaftaranTari::whereDate('tanggal_latihan', $date)
+            ->whereNull('rutin_key')
             ->where('jam_latihan', $time)->whereIn('status', ['aktif', 'pending'])
             ->when($except, fn ($query) => $query->where('id', '!=', $except))->get();
         if ($sessions->where('user_id', $userId)->isNotEmpty()) {

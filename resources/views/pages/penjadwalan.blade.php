@@ -1,13 +1,13 @@
 @extends('layouts.member')
 
-@section('title', 'Daftar Kelas Latihan')
+@section('title', 'Program Rutin & Private')
 
 @section('content')
 {{-- PAGE HEADER --}}
 <div class="m-page-header">
     <span class="m-badge">Program Latihan</span>
-    <h1>Daftar Kelas Latihan</h1>
-    <p>Kelola pendaftaran rutin mingguan dan private sesi tambahan Anda.</p>
+    <h1>Program Rutin & Private</h1>
+    <p>Sekali daftar program rutin untuk mengikuti seluruh jadwal mingguan, atau pesan sesi private tambahan.</p>
 </div>
 
 {{-- LATIHAN RUTIN SECTION (Hanya untuk Anggota Tetap) --}}
@@ -19,49 +19,36 @@
     </h3>
     
     <div class="schedule-routine-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
-        {{-- JUMAT --}}
-        <div style="background: #fff; padding: 32px; border-radius: 24px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.02); text-align: center;">
-            <div style="width: 60px; height: 60px; background: #fff7ed; color: #c65d2e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem; font-weight: 900;">J</div>
-            <h4 style="font-size: 1.4rem; font-weight: 800; color: #111827; margin-bottom: 6px;">Jumat Siang</h4>
-            <span style="font-weight: 700; color: #c65d2e; font-size: 0.9rem; margin-bottom: 16px; display: block;">🕒 14:00 - 16:00 WIB</span>
-            <p style="font-size: 0.9rem; color: #6b7280; line-height: 1.6; margin-bottom: 28px;">Tari Topeng Kelana</p>
-            
-            @php $isRegisteredJumat = $pendaftaran->where('jam_latihan', '14:00:00')->count(); @endphp
-            @if($isRegisteredJumat)
-                <div style="background: #ecfdf5; color: #059669; font-weight: 800; padding: 14px; border-radius: 100px; font-size: 0.85rem;">✓ Terdaftar Rutin</div>
-            @else
-                <form action="{{ route('penjadwalan.daftar') }}" method="POST">
-                    @csrf
-                    <input type="hidden" name="tarian_id" value="{{ $tarianTersedia->firstWhere('nama', 'Tari Topeng Kelana')->id ?? 1 }}">
-                    <input type="hidden" name="tanggal_latihan" value="{{ date('Y-m-d', strtotime('next friday')) }}">
-                    <input type="hidden" name="jam_latihan" value="14:00">
-                    <input type="hidden" name="catatan" value="Latihan Rutin Jumat">
-                    <button type="submit" class="btn-daftar-rutin">Daftar Rutin Jumat</button>
-                </form>
-            @endif
+        @foreach($jadwalLatihan as $jadwal)
+        <div style="background:#fff;padding:24px;border-radius:20px;border:1px solid var(--border)">
+            <h4>{{ $jadwal->hari }} — {{ $jadwal->kelas }}</h4>
+            <p>{{ $jadwal->jam_mulai }}–{{ $jadwal->jam_selesai }} WIB</p>
+            <p>{{ $jadwal->tempat }}</p>
         </div>
-
-        {{-- MINGGU --}}
-        <div style="background: #fff; padding: 32px; border-radius: 24px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.02); text-align: center;">
-            <div style="width: 60px; height: 60px; background: #fff7ed; color: #c65d2e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem; font-weight: 900;">M</div>
-            <h4 style="font-size: 1.4rem; font-weight: 800; color: #111827; margin-bottom: 6px;">Minggu Pagi</h4>
-            <span style="font-weight: 700; color: #c65d2e; font-size: 0.9rem; margin-bottom: 16px; display: block;">🕒 08:00 - 10:00 WIB</span>
-            <p style="font-size: 0.9rem; color: #6b7280; line-height: 1.6; margin-bottom: 28px;">Tari Topeng Kelana dan Gamelan</p>
-            
-            @php $isRegisteredMinggu = $pendaftaran->where('jam_latihan', '08:00:00')->count(); @endphp
-            @if($isRegisteredMinggu)
-                <div style="background: #ecfdf5; color: #059669; font-weight: 800; padding: 14px; border-radius: 100px; font-size: 0.85rem;">✓ Terdaftar Rutin</div>
-            @else
-                <form action="{{ route('penjadwalan.daftar') }}" method="POST">
-                    @csrf
-                    <input type="hidden" name="tarian_id" value="{{ $tarianTersedia->firstWhere('nama', 'Tari Topeng Kelana')->id ?? 1 }}">
-                    <input type="hidden" name="tanggal_latihan" value="{{ date('Y-m-d', strtotime('next sunday')) }}">
-                    <input type="hidden" name="jam_latihan" value="08:00">
-                    <input type="hidden" name="catatan" value="Latihan Rutin Minggu">
-                    <button type="submit" class="btn-daftar-rutin">Daftar Rutin Minggu</button>
-                </form>
-            @endif
-        </div>
+        @endforeach
+    </div>
+    <div style="background:#fff;padding:24px;border-radius:20px;border:1px solid var(--border);margin-top:20px">
+        @if(Auth::user()->rutin_sejak)
+            <strong>Program rutin aktif — seluruh jadwal mingguan otomatis diikuti.</strong>
+            <p>Tidak perlu daftar Jumat, Minggu, atau setiap pertemuan satu per satu. Jadwal mengikuti pengaturan terbaru pihak sanggar.</p>
+            <form action="{{ route('penjadwalan.rutin.batalkan') }}" method="POST">
+                @csrf
+                <button type="submit" class="btn-daftar-rutin">Batalkan Program Rutin</button>
+            </form>
+        @else
+            <p>Pilih tarian utama untuk pencatatan absensi. Pendaftaran ini mencakup seluruh jadwal rutin aktif sanggar, bukan hanya satu tarian atau satu hari.</p>
+            <form action="{{ route('penjadwalan.rutin.daftar') }}" method="POST">
+                @csrf
+                <select name="tarian_id" required style="width:100%;padding:12px;margin:12px 0">
+                    <option value="">Pilih tarian utama</option>
+                    @foreach($tarianTersedia as $tarian)
+                        <option value="{{ $tarian->id }}">{{ $tarian->nama }}</option>
+                    @endforeach
+                </select>
+                <button type="submit" class="btn-daftar-rutin" {{ $jadwalLatihan->isEmpty() ? 'disabled' : '' }}>Ikuti Seluruh Latihan Rutin</button>
+            </form>
+            @if($jadwalLatihan->isEmpty())<p>Jadwal rutin belum ditentukan pihak sanggar.</p>@endif
+        @endif
     </div>
 </div>
 @endif
