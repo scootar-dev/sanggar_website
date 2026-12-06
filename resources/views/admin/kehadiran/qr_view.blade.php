@@ -49,7 +49,7 @@
         <div style="margin: 0 auto 30px auto; width: 300px; text-align: left; font-size: 0.85rem; color: #666;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
                 <strong>QR Code Kadaluarsa dalam:</strong>
-                <span id="countdown-text">10s</span>
+                <span id="countdown-text">30s</span>
             </div>
             <div style="width: 100%; height: 6px; background: #eee; border-radius: 3px; overflow: hidden;">
                 <div id="progress-bar" style="width: 100%; height: 100%; background: #2E7D32; transition: width 1s linear;"></div>
@@ -109,18 +109,18 @@
         });
 
         if (!isGuest) {
-            var timeLeft = 10;
+            var timeLeft = 30;
             var countdownText = document.getElementById('countdown-text');
             var progressBar = document.getElementById('progress-bar');
             
             function updateProgress() {
                 timeLeft--;
-                if(timeLeft < 0) {
-                    timeLeft = 10;
+                if(timeLeft <= 0) {
+                    timeLeft = 30;
                     fetchNewToken();
                 }
                 countdownText.textContent = timeLeft + 's';
-                progressBar.style.width = (timeLeft / 10 * 100) + '%';
+                progressBar.style.width = (timeLeft / 30 * 100) + '%';
                 
                 // Ubah warna jika sisa waktu sedikit
                 if(timeLeft <= 3) {

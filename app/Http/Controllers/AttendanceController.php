@@ -33,9 +33,9 @@ class AttendanceController extends Controller
                     ], 400);
                 }
                 
-                // 2. Validasi Batas Waktu Kadaluarsa (15 Detik)
+                // 2. QR berganti setiap 30 detik, dengan toleransi pengiriman 5 detik.
                 $diff = time() - $timestamp;
-                if ($diff > 15 || $diff < -5) {
+                if ($diff > 35 || $diff < -5) {
                     return response()->json([
                         'success' => false,
                         'message' => 'QR Code sudah kadaluarsa. Silakan scan QR Code terbaru di layar admin.'
